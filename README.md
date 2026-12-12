@@ -67,7 +67,7 @@ The bar (left half, then right half):
 ## Install
 
 ```sh
-git clone https://github.com/ShadowAngel27/.files.git ~/.dotfiles
+git clone https://github.com/rvrsdev/.files.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
