@@ -79,7 +79,8 @@ The installer:
 1. installs the packages from `packages.txt` (pacman shows the list and asks first; AUR packages need paru or yay,
    and the installer can set up paru for you),
 2. links the config files into `~/.config` (your old files are moved to `~/.config-backup-<date>`),
-3. creates `~/Pictures/Wallpapers`, `~/Pictures/Screenshots` and a starter `~/.config/hypr/local.lua`.
+3. creates `~/Pictures/Wallpapers`, `~/Pictures/Screenshots` and a starter `~/.config/hypr/local.lua`,
+4. offers to set up your git identity (name and email) if git does not have one yet.
 
 Options:
 

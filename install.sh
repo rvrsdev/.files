@@ -6,6 +6,7 @@
 #   2. links every config file from this repository into ~/.config
 #      (existing files are moved to a backup folder first)
 #   3. creates the folders the config expects and a starter hypr/local.lua
+#   4. offers to set up a git identity if none is configured yet
 #
 # Usage: ./install.sh [--dry-run] [--no-packages] [--uninstall] [--help]
 #   --dry-run      show what would happen, change nothing
@@ -56,7 +57,7 @@ ask() {
 }
 
 usage() {
-    sed -n '2,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 is_arch_based() {
@@ -245,6 +246,31 @@ enable_services() {
     fi
 }
 
+# ── Git ───────────────────────────────────────────────────────────────────────
+
+# A fresh system cannot commit until user.name and user.email are set.
+# Offers to set them interactively; never touches an existing identity.
+setup_git() {
+    command -v git >/dev/null 2>&1 || return 0
+    local name email
+    name="$(git config --global user.name 2>/dev/null || true)"
+    email="$(git config --global user.email 2>/dev/null || true)"
+    if [[ -n "$name" && -n "$email" ]]; then
+        say "Git identity already configured: $name <$email>"
+        return 0
+    fi
+    ask "Set up a git identity (user.name and user.email) now?" || return 0
+    while [[ -z "$name" ]]; do
+        read -r -p "Name (git user.name): " name
+    done
+    while [[ -z "$email" ]]; do
+        read -r -p "Email (git user.email): " email
+    done
+    run git config --global user.name "$name"
+    run git config --global user.email "$email"
+    say "Git identity saved: $name <$email>"
+}
+
 # ── Uninstall ─────────────────────────────────────────────────────────────────
 
 uninstall() {
@@ -312,6 +338,7 @@ fi
 
 link_all
 prepare_files
+setup_git
 if is_arch_based && (( DO_PACKAGES )); then enable_services; fi
 
 cat <<MSG
