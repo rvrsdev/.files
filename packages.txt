@@ -23,6 +23,7 @@ rofi
 swaync
 swayosd
 mpvpaper
+hyprsunset
 
 # Terminal and shell
 alacritty
