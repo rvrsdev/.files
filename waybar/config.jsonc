@@ -36,6 +36,7 @@
         "custom/recorder",
         "idle_inhibitor",
         "custom/notifications",
+        "hyprland/language",
         "tray",
         "custom/power"
     ],
@@ -200,6 +201,12 @@
         "signal": 8,
         "on-click": "swaync-client -t -sw",
         "on-click-right": "swaync-client -d -sw",
+        "tooltip": false
+    },
+
+    // Active keyboard layout (useful when more than one is configured)
+    "hyprland/language": {
+        "format": "{short}",
         "tooltip": false
     },
 

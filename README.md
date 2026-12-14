@@ -67,7 +67,7 @@ The bar (left half, then right half):
 ## Install
 
 ```sh
-git clone https://github.com/ShadowAngel27/.files.git ~/.dotfiles
+git clone https://github.com/rvrsdev/.files.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
@@ -126,6 +126,7 @@ To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
 | `Super + left button` / `right button` | Drag / resize a window |
 | `Super + Shift + W` | Next wallpaper |
 | `Super + Alt + W` | Switch between static and animated wallpaper |
+| `Super + Alt + B` | Toggle the bar (hide / show Waybar) |
 | `Super + Alt + S` | Screenshot of an area: copied to the clipboard at once, then opens the editor (nothing is saved unless you press `Ctrl+S`) |
 | `Super + Alt + Shift + S` | Screenshot of the focused monitor: copied to the clipboard and saved automatically, no editor |
 | `Print` / `Shift + Print` | Same two screenshots, if your keyboard has the key |
@@ -141,7 +142,9 @@ Waybar: click the mic to mute it, scroll on it to change the volume, right click
 This file is created by the installer from [`hypr/local.example.lua`](hypr/local.example.lua) and is ignored by git.
 Everything in it is commented out; uncomment what you need:
 
-- **Keyboard layout**: `KB_LAYOUT = "de"` (default is `us`)
+- **Keyboard layout**: `KB_LAYOUT = "de"` (default is `us`). Several layouts with
+  `KB_LAYOUT = "us,ru"` and `KB_OPTIONS = "grp:alt_shift_toggle"` (Alt+Shift switches;
+  the bar shows the active one).
 - **Monitors**: resolution, refresh rate, position and scale. List them with `hyprctl monitors`.
 - **Two GPUs**: which GPU draws the desktop, and a launcher that runs apps on the NVIDIA GPU.
 - **NVIDIA tweaks** such as the cursor fix.
