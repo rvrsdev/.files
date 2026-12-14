@@ -67,8 +67,8 @@ The bar (left half, then right half):
 ## Install
 
 ```sh
-git clone https://github.com/rvrsdev/.files.git ~/.dotfiles
-cd ~/.dotfiles
+git clone https://github.com/rvrsdev/.files.git ~/.files
+cd ~/.files
 ./install.sh
 ```
 
@@ -96,7 +96,7 @@ After the install:
 2. **Required:** open `~/.config/hypr/local.lua` and set your keyboard layout, monitors and GPUs (see [Customize](#customize)). On NVIDIA, also uncomment the cursor fix there.
 3. Log out and start the **Hyprland** session from your login manager.
 
-To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
+To update later: `cd ~/.files && git pull && ./install.sh --no-packages`.
 
 ## Keybinds
 
