@@ -40,6 +40,7 @@ hl.bind("SUPER + J",             hl.dsp.layout("togglesplit"))
 -- ── System ───────────────────────────────────────────────────────────────────
 hl.bind("SUPER + L",             hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + M",             hl.dsp.exec_cmd("~/.config/waybar/scripts/power-menu.sh"))
+hl.bind("SUPER + ALT + B",       hl.dsp.exec_cmd("pkill -x waybar || waybar &"))   -- toggle the bar
 
 -- ── Focus and moving windows ─────────────────────────────────────────────────
 hl.bind("SUPER + left",          hl.dsp.focus({ direction = "left"  }))

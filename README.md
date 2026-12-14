@@ -126,6 +126,7 @@ To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
 | `Super + left button` / `right button` | Drag / resize a window |
 | `Super + Shift + W` | Next wallpaper |
 | `Super + Alt + W` | Switch between static and animated wallpaper |
+| `Super + Alt + B` | Toggle the bar (hide / show Waybar) |
 | `Super + Alt + S` | Screenshot of an area: copied to the clipboard at once, then opens the editor (nothing is saved unless you press `Ctrl+S`) |
 | `Super + Alt + Shift + S` | Screenshot of the focused monitor: copied to the clipboard and saved automatically, no editor |
 | `Print` / `Shift + Print` | Same two screenshots, if your keyboard has the key |
