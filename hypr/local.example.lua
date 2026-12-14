@@ -12,6 +12,10 @@ local home = os.getenv("HOME")
 ---------------------------------------------------------------------------
 -- KB_LAYOUT = "pl"
 
+-- Several layouts, switched with Alt+Shift (the bar shows the active one):
+-- KB_LAYOUT = "us,ru"
+-- KB_OPTIONS = "grp:alt_shift_toggle"
+
 ---------------------------------------------------------------------------
 -- 1. Monitors
 -- List them with `hyprctl monitors`. Matching by description ("desc:...") is
