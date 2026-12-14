@@ -45,6 +45,7 @@ satty
 wf-recorder
 wl-clipboard
 cliphist
+wl-clip-persist
 
 # Audio, network, power, brightness
 pipewire

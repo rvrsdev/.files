@@ -163,6 +163,7 @@ The terminal, browser and file manager are three variables at the top of
 Only the last 100 entries are kept, and anything bigger than 5 MiB (large images) is not stored.
 Change the two numbers at the top of [`hypr/scripts/clipboard-store.sh`](hypr/scripts/clipboard-store.sh).
 Clear the whole history with `cliphist wipe`. Note that everything you copy is stored, passwords included.
+The clipboard itself survives closing the app you copied from (`wl-clip-persist` runs at startup).
 
 ### Wallpapers
 

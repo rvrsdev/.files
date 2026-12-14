@@ -38,6 +38,8 @@ hl.on("hyprland.start", function()
 
     -- Clipboard history (shown with the clipboard keybind). clipboard-store.sh keeps it
     -- small: only the last 100 entries, and nothing bigger than 5 MiB.
+    -- wl-clip-persist keeps the clipboard itself alive when the source app closes.
+    hl.exec_cmd("wl-clip-persist --clipboard regular &")
     hl.exec_cmd("wl-paste --type text  --watch ~/.config/hypr/scripts/clipboard-store.sh &")
     hl.exec_cmd("wl-paste --type image --watch ~/.config/hypr/scripts/clipboard-store.sh &")
 
