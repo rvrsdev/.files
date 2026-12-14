@@ -116,6 +116,7 @@ To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
 | `Super + P` / `Super + J` | Pseudo-tile / toggle split direction |
 | `Super + L` | Lock screen |
 | `Super + M` | Power menu |
+| `Super + Shift + P` | Pick a color from the screen (hex value copied) |
 | `Super + arrows` | Move focus |
 | `Super + Shift + arrows` | Move window |
 | `Super + 1`...`0` | Go to workspace 1...10 |
