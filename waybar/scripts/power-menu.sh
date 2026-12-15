@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Power menu in rofi (Super+M and the [PWR] button in Waybar).
-# Pressing the key again while the menu is open closes it.
-if pgrep -x rofi > /dev/null; then
+# Pressing the key again while the menu is open closes it. The menu is
+# matched by its theme, so an open launcher or clipboard rofi is left alone.
+if pgrep -f "power-menu.rasi" > /dev/null; then
     hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "", key = "Escape" })'
     exit 0
 fi
