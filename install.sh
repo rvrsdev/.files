@@ -143,6 +143,14 @@ bootstrap_paru() {
 }
 
 install_packages() {
+    # pacman -Si reads the local sync database: on a fresh system it is empty,
+    # so every official package would be misclassified as an AUR package and
+    # the install would fail confusingly later. Point it out up front.
+    if ! pacman -Si bash >/dev/null 2>&1; then
+        warn "The pacman sync database looks empty (pacman -Si fails)."
+        warn "Run 'sudo pacman -Syu' first, or official packages cannot be"
+        warn "told apart from AUR ones and the install will fail."
+    fi
     parse_packages
     resolve_section core
     if ask "Install the NVIDIA helper (prime-run) for dual GPU laptops?"; then resolve_section nvidia; fi
