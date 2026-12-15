@@ -13,7 +13,7 @@
 # $XDG_RUNTIME_DIR/screenshot.log (cat it when something does not work).
 
 set dir ~/Pictures/Screenshots
-set log (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/screenshot.log
+set log (test -n "$XDG_RUNTIME_DIR"; and echo $XDG_RUNTIME_DIR; or echo /tmp)/screenshot.log
 mkdir -p $dir
 
 # grim sometimes hangs on newer Hyprland versions, so it gets a time limit and a few retries

@@ -13,7 +13,7 @@
 # Normal mode restores all of that, including the screen mode that was active before eco.
 
 set cfg ~/.config/hypr
-set run (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/hypr-power
+set run (test -n "$XDG_RUNTIME_DIR"; and echo $XDG_RUNTIME_DIR; or echo /tmp)/hypr-power
 set flag $run/eco-active          # exists while eco mode is on
 set override $run/override        # contains "eco" or "full" after a manual switch
 set panel_state $run/panel.json   # screen mode saved before eco

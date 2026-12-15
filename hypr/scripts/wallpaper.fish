@@ -11,8 +11,9 @@
 # The current choice is remembered in ~/.local/state/hypr/.
 # Eco mode always uses the static image to save battery.
 
-set state (set -q XDG_STATE_HOME; and echo $XDG_STATE_HOME; or echo $HOME/.local/state)/hypr
-set run (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/hypr-power
+# test -n instead of set -q: a set-but-empty variable would make paths like /hypr
+set state (test -n "$XDG_STATE_HOME"; and echo $XDG_STATE_HOME; or echo $HOME/.local/state)/hypr
+set run (test -n "$XDG_RUNTIME_DIR"; and echo $XDG_RUNTIME_DIR; or echo /tmp)/hypr-power
 set dir ~/Pictures/Wallpapers
 set modefile $state/wallpaper-mode
 set imgfile $state/current-wallpaper
