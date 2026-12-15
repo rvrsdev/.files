@@ -38,7 +38,10 @@ load_config() {
     PASSWORD=""
     GENERATED=0
     if [[ -f "$CONF" ]]; then
-        while IFS='=' read -r key value; do
+        # || [[ -n "$key" ]] processes a last line without a trailing newline,
+        # and the \r is stripped in case the file was saved with CRLF endings.
+        while IFS='=' read -r key value || [[ -n "$key" ]]; do
+            value="${value%$'\r'}"
             case "$key" in
                 SSID)     SSID="$value" ;;
                 PASSWORD) PASSWORD="$value" ;;
