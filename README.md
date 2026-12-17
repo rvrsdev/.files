@@ -63,6 +63,8 @@ The bar (left half, then right half):
   On other distros the installer only links the config files; install the programs in
   [`packages.txt`](packages.txt) yourself (names may differ).
 - A normal user with `sudo`. Do not run the installer as root.
+- A display manager (SDDM, greetd, ly, ...). The installer offers to install and enable
+  SDDM if none is found; without one, start Hyprland from a TTY with `start-hyprland`.
 
 ## Install
 

@@ -253,6 +253,17 @@ enable_services() {
     if ask "Enable NetworkManager and power-profiles-daemon now?"; then
         run sudo systemctl enable --now NetworkManager power-profiles-daemon
     fi
+    # A display manager is not installed by packages.txt; without one the
+    # Hyprland session has to be started from a TTY by hand.
+    if ! command -v sddm >/dev/null 2>&1 && ! command -v greetd >/dev/null 2>&1 \
+        && ! command -v ly >/dev/null 2>&1 && ! command -v lxdm >/dev/null 2>&1; then
+        if ask "No display manager found. Install and enable SDDM now?"; then
+            run sudo pacman -S --needed sddm
+            run sudo systemctl enable sddm
+        else
+            warn "Without a display manager, start Hyprland from a TTY with: start-hyprland"
+        fi
+    fi
 }
 
 # ── Git ───────────────────────────────────────────────────────────────────────
