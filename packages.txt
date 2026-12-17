@@ -83,3 +83,15 @@ nvidia-prime
 # Apps used by the default keybinds
 firefox
 yazi
+
+[apps]
+# Personal desktop apps. Helium, Zed and Obsidian come from the AUR.
+# Steam lives in the multilib repository (enabled by default on CachyOS).
+helium-browser-bin
+zed-bin
+obsidian-bin
+godot
+steam
+telegram-desktop
+gimp
+mpv
