@@ -4,6 +4,22 @@ Things that are **not** part of the dotfiles because they need root and depend o
 These are the author's notes for CachyOS with the Limine bootloader, btrfs and an NVIDIA laptop GPU.
 Adapt them to your system and read every command before you run it.
 
+## SDDM theme and background
+
+The installer offers to copy the `sddm/` theme (dark panel with a 1px white border,
+wallpaper background) into `/usr/share/sddm/themes/dotfiles` and select it through
+`/etc/sddm.conf.d/10-theme.conf`.
+
+The login background is a copy of the desktop wallpaper. Sync it after changing wallpapers:
+
+```sh
+~/.config/hypr/scripts/sddm-background.fish
+```
+
+It reads the current wallpaper from `~/.local/state/hypr/current-wallpaper` (or takes a
+path as an argument) and copies it into the theme folder with sudo. Without a wallpaper
+the login screen shows a plain dark background.
+
 ## Login screen (SDDM) is too big
 
 On some systems the SDDM on-screen keyboard makes everything look huge. Turn it off:

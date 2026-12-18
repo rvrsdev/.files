@@ -312,6 +312,23 @@ install_waycalc() {
     fi
 }
 
+# ── SDDM theme ────────────────────────────────────────────────────────────────
+
+# Copies the login theme into /usr/share/sddm/themes and selects it. The
+# background is synced from the desktop wallpaper by sddm-background.fish.
+install_sddm_theme() {
+    command -v sddm >/dev/null 2>&1 || return 0
+    [[ -d /usr/share/sddm/themes ]] || return 0
+    if ask "Install the SDDM login theme (dark panel, wallpaper background)?"; then
+        run sudo rm -rf /usr/share/sddm/themes/dotfiles
+        run sudo cp -r "$REPO/sddm" /usr/share/sddm/themes/dotfiles
+        run sudo mkdir -p /etc/sddm.conf.d
+        run bash -c "printf '[Theme]\\nCurrent=dotfiles\\n' | sudo tee /etc/sddm.conf.d/10-theme.conf >/dev/null"
+        say "Sync the login background after adding wallpapers:"
+        say "  ~/.config/hypr/scripts/sddm-background.fish"
+    fi
+}
+
 # ── Uninstall ─────────────────────────────────────────────────────────────────
 
 uninstall() {
@@ -381,6 +398,7 @@ link_all
 prepare_files
 setup_git
 install_waycalc
+install_sddm_theme
 if is_arch_based && (( DO_PACKAGES )); then enable_services; fi
 
 cat <<MSG

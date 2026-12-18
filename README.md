@@ -194,6 +194,8 @@ One font everywhere: JetBrainsMono Nerd Font — fontconfig maps `sans-serif`, `
 `monospace` to it, and GTK, Qt and the terminal use it directly.
 Notifications are dark acrylic: black translucent fill with a 1px white border, blurred
 behind by Hyprland (`swaync/style.css` and the layer rules in `hypr/rules.lua`).
+The login screen (SDDM) uses the theme in `sddm/`; sync its background with the desktop
+wallpaper using `~/.config/hypr/scripts/sddm-background.fish`.
 The prompt is configured in `starship.toml`, the terminal in `alacritty/`, colors of the launcher in `rofi/spotlight.rasi`.
 
 The GTK icon theme is [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set). It is not in the
