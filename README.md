@@ -132,6 +132,7 @@ To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
 | `Super + Alt + Shift + S` | Screenshot of the focused monitor: copied to the clipboard and saved automatically, no editor |
 | `Print` / `Shift + Print` | Same two screenshots, if your keyboard has the key |
 | `Super + N` | Toggle the night light (blue light filter, 5000 K) |
+| `Super + C` | Calculator (waycalc; Enter copies the result, Esc closes) |
 | Volume, brightness, mic and media keys | Work as expected; volume and brightness show an on-screen display |
 
 Waybar: click the mic to mute it, scroll on it to change the volume, right click opens the input settings.
