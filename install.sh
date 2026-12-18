@@ -236,10 +236,10 @@ prepare_files() {
         [[ -d "$REPO/$d" ]] && run chmod +x "$REPO/$d"/*
     done
     # Folders the config expects, plus a default wallpaper so the first login
-    # is not a black screen (assets/wallpaper.png, from the KDE breeze theme)
+    # is not a black screen (assets/wallpapers/wallpaper.jpg)
     run mkdir -p "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots" "$HOME/Videos/Recordings"
     if [[ ! -e "$HOME/Pictures/Wallpapers"/* ]]; then
-        run cp "$REPO/assets/wallpaper.png" "$HOME/Pictures/Wallpapers/"
+        run cp "$REPO/assets/wallpapers/wallpaper.jpg" "$HOME/Pictures/Wallpapers/"
     fi
     # Files that apps rewrite are copied once instead of linked
     for f in "${COPY_ONCE[@]}"; do
@@ -342,7 +342,7 @@ install_sddm_theme() {
         if [[ -f "$HOME/.local/state/hypr/current-wallpaper" ]]; then
             run bash -c "sudo cp \"\$(cat $HOME/.local/state/hypr/current-wallpaper)\" /usr/share/sddm/themes/dotfiles/background.jpg"
         else
-            run bash -c "sudo cp \"$REPO/assets/wallpaper.png\" /usr/share/sddm/themes/dotfiles/background.jpg"
+            run bash -c "sudo cp \"$REPO/assets/wallpapers/wallpaper.jpg\" /usr/share/sddm/themes/dotfiles/background.jpg"
         fi
         say "Change the login background later with: ~/.config/hypr/scripts/sddm-background.fish"
     fi
