@@ -188,6 +188,8 @@ while the hotspot is on, so share an internet connection that comes from a cable
 ### Look
 
 GTK theme, icons, fonts and cursor are set with `nwg-look`. Qt apps follow `hypr/hyprqt6engine.conf`.
+One font everywhere: JetBrainsMono Nerd Font — fontconfig maps `sans-serif`, `serif` and
+`monospace` to it, and GTK, Qt and the terminal use it directly.
 The prompt is configured in `starship.toml`, the terminal in `alacritty/`, colors of the launcher in `rofi/spotlight.rasi`.
 
 The GTK icon theme is [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set). It is not in the
