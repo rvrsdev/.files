@@ -262,6 +262,16 @@ enable_services() {
     if ask "Enable syncthing (file sync) now?"; then
         run systemctl --user enable --now syncthing.service
     fi
+    # fish is the shell the config is written for; without chsh the login
+    # shell stays whatever the distro set (usually bash).
+    if ! grep -q "$(command -v fish)" /etc/shells 2>/dev/null; then
+        run bash -c "command -v fish | sudo tee -a /etc/shells >/dev/null"
+    fi
+    if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v fish)" ]]; then
+        if ask "Make fish your login shell now?"; then
+            run chsh -s "$(command -v fish)"
+        fi
+    fi
     # A display manager is not installed by packages.txt; without one the
     # Hyprland session has to be started from a TTY by hand.
     if ! command -v sddm >/dev/null 2>&1 && ! command -v greetd >/dev/null 2>&1 \
