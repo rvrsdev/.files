@@ -214,6 +214,7 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
 | `gtk-3.0/`, `gtk-4.0/`, `xsettingsd/`, `nwg-look/`, `fontconfig/` | GTK, cursor and font settings |
 | `swayosd/`, `satty/` | On-screen display and screenshot editor |
 | `btop/`, `fastfetch/`, `micro/` | System monitor, system info and text editor |
+| `zed/` | Zed editor theme and fonts (GitHub Dark, JetBrainsMono) |
 | `packages.txt`, `install.sh` | Package list and installer |
 | `docs/` | Notes for system level setup (login screen, hibernate) |
 
