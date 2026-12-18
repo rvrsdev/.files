@@ -6,10 +6,10 @@ hl.config({
         gaps_out = 5,       -- gap between windows and screen edge
         border_size = 2,
 
-        -- Border colors: gradient for the focused window, flat for the others
+        -- Border colors: pastel gradient for the focused window, soft gray-lavender for the others
         col = {
-            active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = { "rgba(b7bdf8ee)", "rgba(f5bde6ee)" }, angle = 45 },
+            inactive_border = "rgba(9399b2aa)",
         },
 
         resize_on_border = false,

@@ -63,12 +63,14 @@ The bar (left half, then right half):
   On other distros the installer only links the config files; install the programs in
   [`packages.txt`](packages.txt) yourself (names may differ).
 - A normal user with `sudo`. Do not run the installer as root.
+- A display manager (SDDM, greetd, ly, ...). The installer offers to install and enable
+  SDDM if none is found; without one, start Hyprland from a TTY with `start-hyprland`.
 
 ## Install
 
 ```sh
-git clone https://github.com/ShadowAngel27/.files.git ~/.dotfiles
-cd ~/.dotfiles
+git clone https://github.com/rvrsdev/.files.git ~/.files
+cd ~/.files
 ./install.sh
 ```
 
@@ -96,7 +98,7 @@ After the install:
 2. **Required:** open `~/.config/hypr/local.lua` and set your keyboard layout, monitors and GPUs (see [Customize](#customize)). On NVIDIA, also uncomment the cursor fix there.
 3. Log out and start the **Hyprland** session from your login manager.
 
-To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
+To update later: `cd ~/.files && git pull && ./install.sh --no-packages`.
 
 ## Keybinds
 
@@ -106,9 +108,8 @@ To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
 |---|---|
 | `Super + Return` | Terminal |
 | `Super + Space` | Launcher |
-| `Super + B` | Browser |
+| `Super + B` | Browser (Helium) |
 | `Super + E` | File manager (Thunar) |
-| `Super + Shift + E` | yazi in a terminal |
 | `Super + Shift + V` | Clipboard history |
 | `Super + Q` | Close window |
 | `Super + F` | Fullscreen |
@@ -132,6 +133,7 @@ To update later: `cd ~/.dotfiles && git pull && ./install.sh --no-packages`.
 | `Super + Alt + Shift + S` | Screenshot of the focused monitor: copied to the clipboard and saved automatically, no editor |
 | `Print` / `Shift + Print` | Same two screenshots, if your keyboard has the key |
 | `Super + N` | Toggle the night light (blue light filter, 5000 K) |
+| `Super + C` | Calculator (waycalc; Enter copies the result, Esc closes) |
 | Volume, brightness, mic and media keys | Work as expected; volume and brightness show an on-screen display |
 
 Waybar: click the mic to mute it, scroll on it to change the volume, right click opens the input settings.
@@ -143,7 +145,10 @@ Waybar: click the mic to mute it, scroll on it to change the volume, right click
 This file is created by the installer from [`hypr/local.example.lua`](hypr/local.example.lua) and is ignored by git.
 Everything in it is commented out; uncomment what you need:
 
-- **Keyboard layout**: `KB_LAYOUT = "de"` (default is `us`)
+- **Keyboard layout**: `KB_LAYOUT = "de"` (this fork defaults to `pl,ru,jp`, switched with Alt+Shift;
+  the bar shows the active one).
+- **Japanese input**: with fcitx5 + mozc (the installer asks), `Ctrl + Space` toggles romaji
+  typing in any app: `i` becomes `い`, space picks kanji candidates, Enter confirms.
 - **Monitors**: resolution, refresh rate, position and scale. List them with `hyprctl monitors`.
 - **Two GPUs**: which GPU draws the desktop, and a launcher that runs apps on the NVIDIA GPU.
 - **NVIDIA tweaks** such as the cursor fix.
@@ -184,6 +189,8 @@ while the hotspot is on, so share an internet connection that comes from a cable
 ### Look
 
 GTK theme, icons, fonts and cursor are set with `nwg-look`. Qt apps follow `hypr/hyprqt6engine.conf`.
+One font everywhere: JetBrainsMono Nerd Font — fontconfig maps `sans-serif`, `serif` and
+`monospace` to it, and GTK, Qt and the terminal use it directly.
 Notifications are dark acrylic: black translucent fill with a 1px white border, blurred
 behind by Hyprland (`swaync/style.css` and the layer rules in `hypr/rules.lua`).
 The prompt is configured in `starship.toml`, the terminal in `alacritty/`, colors of the launcher in `rofi/spotlight.rasi`.

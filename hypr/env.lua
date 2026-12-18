@@ -15,3 +15,11 @@ hl.env("SDL_VIDEODRIVER", "wayland")
 
 -- Qt theme engine, configured in hypr/hyprqt6engine.conf (package: hyprqt6engine)
 hl.env("QT_QPA_PLATFORMTHEME", "hyprqt6engine")
+
+-- Japanese input (fcitx5 + mozc): only when fcitx5 is installed, so systems
+-- without it keep their default input method handling
+if io.open("/usr/bin/fcitx5", "r") then
+    hl.env("GTK_IM_MODULE", "fcitx")
+    hl.env("QT_IM_MODULE", "fcitx")
+    hl.env("XMODIFIERS", "@im=fcitx")
+end
