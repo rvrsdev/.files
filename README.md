@@ -143,7 +143,8 @@ Waybar: click the mic to mute it, scroll on it to change the volume, right click
 This file is created by the installer from [`hypr/local.example.lua`](hypr/local.example.lua) and is ignored by git.
 Everything in it is commented out; uncomment what you need:
 
-- **Keyboard layout**: `KB_LAYOUT = "de"` (default is `us`)
+- **Keyboard layout**: `KB_LAYOUT = "de"` (default is `pl,ru,jp`, switched with Alt+Shift;
+  the bar shows the active one). Typing kana/kanji needs an IME such as fcitx5 + mozc.
 - **Monitors**: resolution, refresh rate, position and scale. List them with `hyprctl monitors`.
 - **Two GPUs**: which GPU draws the desktop, and a launcher that runs apps on the NVIDIA GPU.
 - **NVIDIA tweaks** such as the cursor fix.
