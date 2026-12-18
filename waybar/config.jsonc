@@ -204,7 +204,7 @@
         "tooltip": false
     },
 
-    // Active keyboard layout (useful when more than one is configured)
+    // Active keyboard layout (pl, ru, jp by default, switched with Alt+Shift)
     "hyprland/language": {
         "format": "{short}",
         "tooltip": false
