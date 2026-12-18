@@ -36,6 +36,7 @@
         "custom/recorder",
         "idle_inhibitor",
         "custom/notifications",
+        "custom/syncthing",
         "hyprland/language",
         "tray",
         "custom/power"
@@ -202,6 +203,15 @@
         "on-click": "swaync-client -t -sw",
         "on-click-right": "swaync-client -d -sw",
         "tooltip": false
+    },
+
+    // Syncthing file sync. Click opens the web UI (http://127.0.0.1:8384)
+    "custom/syncthing": {
+        "exec": "~/.config/waybar/scripts/syncthing.sh",
+        "return-type": "json",
+        "interval": 10,
+        "on-click": "xdg-open http://127.0.0.1:8384",
+        "tooltip": true
     },
 
     // Active keyboard layout (pl, ru, jp by default, switched with Alt+Shift)

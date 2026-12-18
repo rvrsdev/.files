@@ -52,6 +52,7 @@ The bar (left half, then right half):
 - **Launcher, clipboard history and power menu** in rofi.
 - **Screenshots**: select an area (copied right away, then edit it in satty) or capture the focused monitor (copied and saved).
 - **Hotspot** button that uses NetworkManager (no sudo).
+- **Syncthing** file sync: starts with the session, a bar button opens the web UI.
 - **Lock screen and idle handling** with hyprlock and hypridle.
 - **Theme**: GitHub dark colors, adw-gtk3-dark for GTK, Breeze dark colors for Qt, Starship prompt in fish.
 - **Works on one or two GPUs** and any number of monitors. Machine specific settings live in one file, `hypr/local.lua`.

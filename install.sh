@@ -254,6 +254,10 @@ enable_services() {
     if ask "Enable NetworkManager and power-profiles-daemon now?"; then
         run sudo systemctl enable --now NetworkManager power-profiles-daemon
     fi
+    # User service, no sudo needed. The bar button opens the web UI.
+    if ask "Enable syncthing (file sync) now?"; then
+        run systemctl --user enable --now syncthing.service
+    fi
     # A display manager is not installed by packages.txt; without one the
     # Hyprland session has to be started from a TTY by hand.
     if ! command -v sddm >/dev/null 2>&1 && ! command -v greetd >/dev/null 2>&1 \

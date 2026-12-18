@@ -55,6 +55,7 @@ pavucontrol
 playerctl
 networkmanager
 network-manager-applet
+syncthing
 power-profiles-daemon
 brightnessctl
 
