@@ -75,6 +75,7 @@ breeze-icons
 noto-fonts
 noto-fonts-cjk
 ttf-jetbrains-mono-nerd
+yamis-icon-theme-git
 
 [nvidia]
 # For laptops with an NVIDIA GPU next to an AMD/Intel one (prime-run).

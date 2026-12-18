@@ -198,9 +198,9 @@ The login screen (SDDM) uses the theme in `sddm/`; sync its background with the 
 wallpaper using `~/.config/hypr/scripts/sddm-background.fish`.
 The prompt is configured in `starship.toml`, the terminal in `alacritty/`, colors of the launcher in `rofi/spotlight.rasi`.
 
-The GTK icon theme is [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set). It is not in the
-official repositories, so install it by hand (or from the AUR) or pick another icon theme in `nwg-look`.
-Without an icon theme GTK apps show missing icons.
+The GTK icon theme is [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set),
+installed from the AUR by the installer (`yamis-icon-theme-git`). To pick another icon theme,
+use `nwg-look`. Without an icon theme GTK apps show missing icons.
 
 ## What is inside
 
