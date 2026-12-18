@@ -25,7 +25,7 @@ BACKUP="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 OS_RELEASE="${OS_RELEASE:-/etc/os-release}"
 
 # Folders (and single files) of this repository that belong in ~/.config
-DIRS=(alacritty btop fastfetch fish fontconfig gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swayosd waybar xsettingsd)
+DIRS=(alacritty btop fastfetch fish fontconfig fcitx5 gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swayosd waybar xsettingsd)
 FILES=(starship.toml)
 # Copied only when missing, because apps rewrite them
 COPY_ONCE=(mimeapps.list)
@@ -155,6 +155,7 @@ install_packages() {
     resolve_section core
     if ask "Install the NVIDIA helper (prime-run) for dual GPU laptops?"; then resolve_section nvidia; fi
     if ask "Install the extra apps used by the keybinds (firefox, yazi)?"; then resolve_section extras; fi
+    if ask "Install the Japanese input method (fcitx5 + mozc, Ctrl+Space)?"; then resolve_section ime; fi
 
     if (( ${#OFFICIAL[@]} )); then
         say "Official packages to install: ${OFFICIAL[*]}"

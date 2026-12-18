@@ -84,3 +84,11 @@ nvidia-prime
 # Apps used by the default keybinds
 firefox
 yazi
+
+[ime]
+# Japanese input: romaji -> kana/kanji in any app, toggled with Ctrl+Space
+fcitx5
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
+fcitx5-mozc
