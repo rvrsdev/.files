@@ -25,7 +25,7 @@ BACKUP="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 OS_RELEASE="${OS_RELEASE:-/etc/os-release}"
 
 # Folders (and single files) of this repository that belong in ~/.config
-DIRS=(alacritty btop fastfetch fish fontconfig fcitx5 gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swayosd waybar xsettingsd)
+DIRS=(alacritty btop fastfetch fish fontconfig fcitx5 gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swaync swayosd waybar xsettingsd)
 FILES=(starship.toml)
 # Copied only when missing, because apps rewrite them
 COPY_ONCE=(mimeapps.list)

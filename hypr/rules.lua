@@ -40,3 +40,7 @@ hl.window_rule({
 -- No animations for the wallpaper layers
 hl.layer_rule({ match = { namespace = "mpvpaper" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "hyprpaper" }, no_anim = true })
+
+-- Blur behind the notifications and the control center (acrylic look)
+hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = true })
+hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true })

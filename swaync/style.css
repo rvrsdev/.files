@@ -1,0 +1,52 @@
+/* swaync: dark acrylic notifications — black translucent fill, 1px white border.
+   The blur behind them comes from the Hyprland layer rules (hypr/rules.lua). */
+
+.floating-notifications.background {
+    background: transparent;
+}
+
+.notification-row {
+    outline: none;
+}
+
+.notification {
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.65);
+    padding: 6px 10px;
+    margin: 8px;
+}
+
+.notification-content {
+    background: transparent;
+    color: #e6edf3;
+}
+
+.close-button {
+    background: rgba(255, 255, 255, 0.12);
+    color: #e6edf3;
+    border-radius: 6px;
+    margin: 4px;
+}
+
+.notification-action {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e6edf3;
+    border-radius: 6px;
+}
+
+.notification-action:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* Control center (the panel opened from the bar) */
+.control-center {
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.65);
+    margin: 8px;
+}
+
+.control-center .notification {
+    margin: 4px;
+}
