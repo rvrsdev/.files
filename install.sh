@@ -252,6 +252,10 @@ enable_services() {
     if ask "Enable NetworkManager and power-profiles-daemon now?"; then
         run sudo systemctl enable --now NetworkManager power-profiles-daemon
     fi
+    # User service, no sudo needed. The bar button opens the web UI.
+    if ask "Enable syncthing (file sync) now?"; then
+        run systemctl --user enable --now syncthing.service
+    fi
 }
 
 # ── Git ───────────────────────────────────────────────────────────────────────
