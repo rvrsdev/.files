@@ -25,7 +25,7 @@ BACKUP="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 OS_RELEASE="${OS_RELEASE:-/etc/os-release}"
 
 # Folders (and single files) of this repository that belong in ~/.config
-DIRS=(alacritty btop fastfetch fish fontconfig gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swayosd waybar xsettingsd)
+DIRS=(alacritty btop fastfetch fish fontconfig fcitx5 gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swayosd waybar xsettingsd)
 FILES=(starship.toml)
 # Copied only when missing, because apps rewrite them
 COPY_ONCE=(mimeapps.list)
@@ -154,7 +154,9 @@ install_packages() {
     parse_packages
     resolve_section core
     if ask "Install the NVIDIA helper (prime-run) for dual GPU laptops?"; then resolve_section nvidia; fi
-    if ask "Install the extra apps used by the keybinds (firefox, yazi)?"; then resolve_section extras; fi
+    if ask "Install the extra desktop apps (thunar archive plugins)?"; then resolve_section extras; fi
+    if ask "Install the desktop apps (Helium, Zed, Obsidian, Godot, Steam, Telegram, GIMP, mpv)?"; then resolve_section apps; fi
+    if ask "Install the Japanese input method (fcitx5 + mozc, Ctrl+Space)?"; then resolve_section ime; fi
 
     if (( ${#OFFICIAL[@]} )); then
         say "Official packages to install: ${OFFICIAL[*]}"
@@ -256,6 +258,17 @@ enable_services() {
     if ask "Enable syncthing (file sync) now?"; then
         run systemctl --user enable --now syncthing.service
     fi
+    # A display manager is not installed by packages.txt; without one the
+    # Hyprland session has to be started from a TTY by hand.
+    if ! command -v sddm >/dev/null 2>&1 && ! command -v greetd >/dev/null 2>&1 \
+        && ! command -v ly >/dev/null 2>&1 && ! command -v lxdm >/dev/null 2>&1; then
+        if ask "No display manager found. Install and enable SDDM now?"; then
+            run sudo pacman -S --needed sddm
+            run sudo systemctl enable sddm
+        else
+            warn "Without a display manager, start Hyprland from a TTY with: start-hyprland"
+        fi
+    fi
 }
 
 # ── Git ───────────────────────────────────────────────────────────────────────
@@ -281,6 +294,22 @@ setup_git() {
     run git config --global user.name "$name"
     run git config --global user.email "$email"
     say "Git identity saved: $name <$email>"
+}
+
+# ── Waycalc ──────────────────────────────────────────────────────────────────
+
+# The calculator (Super+C) is not packaged: install the prebuilt release
+# binary into ~/.local/bin. Skipped when waycalc is already on the PATH.
+install_waycalc() {
+    command -v waycalc >/dev/null 2>&1 && return 0
+    command -v curl >/dev/null 2>&1 || return 0
+    if ask "Install waycalc (calculator, Super+C) from GitHub releases?"; then
+        local bin="$HOME/.local/bin"
+        run mkdir -p "$bin"
+        run curl -fL --progress-bar -o "$bin/waycalc" \
+            https://github.com/rvrsdev/waycalc/releases/download/0.2.0/waycalc
+        run chmod +x "$bin/waycalc"
+    fi
 }
 
 # ── Uninstall ─────────────────────────────────────────────────────────────────
@@ -351,6 +380,7 @@ fi
 link_all
 prepare_files
 setup_git
+install_waycalc
 if is_arch_based && (( DO_PACKAGES )); then enable_services; fi
 
 cat <<MSG

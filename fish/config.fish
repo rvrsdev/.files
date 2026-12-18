@@ -1,5 +1,8 @@
 # Fish shell configuration.
 
+# ~/.local/bin holds programs installed outside the package manager (waycalc)
+fish_add_path "$HOME/.local/bin"
+
 if status is-interactive
     # CachyOS ships a ready-made fish setup (greeting, aliases, plugins): use it when present.
     if test -f /usr/share/cachyos-fish-config/cachyos-config.fish

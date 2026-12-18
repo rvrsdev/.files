@@ -37,6 +37,7 @@
         "idle_inhibitor",
         "custom/notifications",
         "custom/syncthing",
+        "hyprland/language",
         "tray",
         "custom/power"
     ],
@@ -211,6 +212,12 @@
         "interval": 10,
         "on-click": "xdg-open http://127.0.0.1:8384",
         "tooltip": true
+    },
+
+    // Active keyboard layout (pl, ru, jp by default, switched with Alt+Shift)
+    "hyprland/language": {
+        "format": "{short}",
+        "tooltip": false
     },
 
     "tray": {

@@ -73,6 +73,7 @@ xsettingsd
 breeze
 breeze-icons
 noto-fonts
+noto-fonts-cjk
 ttf-jetbrains-mono-nerd
 
 [nvidia]
@@ -81,6 +82,26 @@ ttf-jetbrains-mono-nerd
 nvidia-prime
 
 [extras]
-# Apps used by the default keybinds
-firefox
-yazi
+[extras]
+# Extra apps for the desktop
+thunar-archive-plugin
+
+[apps]
+# Personal desktop apps. Helium, Zed and Obsidian come from the AUR.
+# Steam lives in the multilib repository (enabled by default on CachyOS).
+helium-browser-bin
+zed-bin
+obsidian-bin
+godot
+steam
+telegram-desktop
+gimp
+mpv
+
+[ime]
+# Japanese input: romaji -> kana/kanji in any app, toggled with Ctrl+Space
+fcitx5
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
+fcitx5-mozc
