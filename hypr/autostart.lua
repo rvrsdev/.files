@@ -43,5 +43,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text  --watch ~/.config/hypr/scripts/clipboard-store.sh &")
     hl.exec_cmd("wl-paste --type image --watch ~/.config/hypr/scripts/clipboard-store.sh &")
 
+    -- Japanese input method (romaji -> kana/kanji), toggled with Ctrl+Space.
+    -- Started only when fcitx5 is installed.
+    hl.exec_cmd("command -v fcitx5 >/dev/null 2>&1 && fcitx5 -d --replace &")
+
     hl.exec_cmd("hyprctl setcursor capitaine-cursors 24")
 end)
