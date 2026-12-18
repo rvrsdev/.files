@@ -2,7 +2,7 @@
 
 -- Programs used by the shortcuts below: change them here to use other apps.
 local terminal = "alacritty"
-local browser  = "helium"
+local browser  = "helium-browser"
 local files    = "thunar"
 
 -- Launcher theme. local.lua can set LAUNCHER_THEME (for example "spotlight-amd.rasi")
