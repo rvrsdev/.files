@@ -1,0 +1,12 @@
+// Zed: GitHub Dark theme and JetBrainsMono, matching the rest of the desktop.
+{
+    "theme": "GitHub Dark",
+    "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+    "buffer_font_size": 12,
+    "ui_font_family": "JetBrainsMono Nerd Font",
+    "ui_font_size": 13,
+    "terminal": {
+        "font_family": "JetBrainsMono Nerd Font Mono",
+        "font_size": 12
+    }
+}
