@@ -324,8 +324,13 @@ install_sddm_theme() {
         run sudo cp -r "$REPO/sddm" /usr/share/sddm/themes/dotfiles
         run sudo mkdir -p /etc/sddm.conf.d
         run bash -c "printf '[Theme]\\nCurrent=dotfiles\\n' | sudo tee /etc/sddm.conf.d/10-theme.conf >/dev/null"
-        say "Sync the login background after adding wallpapers:"
-        say "  ~/.config/hypr/scripts/sddm-background.fish"
+        # Default the login background to the current desktop wallpaper
+        if [[ -f "$HOME/.local/state/hypr/current-wallpaper" ]]; then
+            run bash -c "sudo cp \"\$(cat $HOME/.local/state/hypr/current-wallpaper)\" /usr/share/sddm/themes/dotfiles/background.jpg"
+        else
+            run bash -c "sudo cp \"$REPO/assets/wallpaper.png\" /usr/share/sddm/themes/dotfiles/background.jpg"
+        fi
+        say "Change the login background later with: ~/.config/hypr/scripts/sddm-background.fish"
     fi
 }
 
