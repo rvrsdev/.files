@@ -154,7 +154,8 @@ install_packages() {
     parse_packages
     resolve_section core
     if ask "Install the NVIDIA helper (prime-run) for dual GPU laptops?"; then resolve_section nvidia; fi
-    if ask "Install the extra apps used by the keybinds (firefox, yazi)?"; then resolve_section extras; fi
+    if ask "Install the extra desktop apps (thunar archive plugins)?"; then resolve_section extras; fi
+    if ask "Install the desktop apps (Helium, Zed, Obsidian, Godot, Steam, Telegram, GIMP, mpv)?"; then resolve_section apps; fi
     if ask "Install the Japanese input method (fcitx5 + mozc, Ctrl+Space)?"; then resolve_section ime; fi
 
     if (( ${#OFFICIAL[@]} )); then
@@ -252,6 +253,17 @@ enable_services() {
     command -v systemctl >/dev/null 2>&1 || return 0
     if ask "Enable NetworkManager and power-profiles-daemon now?"; then
         run sudo systemctl enable --now NetworkManager power-profiles-daemon
+    fi
+    # A display manager is not installed by packages.txt; without one the
+    # Hyprland session has to be started from a TTY by hand.
+    if ! command -v sddm >/dev/null 2>&1 && ! command -v greetd >/dev/null 2>&1 \
+        && ! command -v ly >/dev/null 2>&1 && ! command -v lxdm >/dev/null 2>&1; then
+        if ask "No display manager found. Install and enable SDDM now?"; then
+            run sudo pacman -S --needed sddm
+            run sudo systemctl enable sddm
+        else
+            warn "Without a display manager, start Hyprland from a TTY with: start-hyprland"
+        fi
     fi
 }
 

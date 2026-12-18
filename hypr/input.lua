@@ -4,8 +4,8 @@ hl.config({
     input = {
         -- Keyboard layout. Set KB_LAYOUT in local.lua (for example "pl" or "de") to change it.
         -- Several layouts: KB_LAYOUT = "us,ru" together with KB_OPTIONS = "grp:alt_shift_toggle".
-        -- Default: Polish, Russian and Japanese (JIS), switched with Alt+Shift; the bar
-        -- shows the active one. Typing kana/kanji needs an IME (fcitx5 + mozc).
+        -- This fork defaults to Polish, Russian and Japanese (JIS), switched with Alt+Shift;
+        -- the bar shows the active one. Typing kana/kanji needs the fcitx5 + mozc IME.
         kb_layout    = rawget(_G, "KB_LAYOUT") or "pl,ru,jp",
         kb_variant   = "",
         kb_model     = "",
