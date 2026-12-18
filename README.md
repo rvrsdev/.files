@@ -95,7 +95,7 @@ Options:
 
 After the install:
 
-1. **Required:** put some wallpapers (images, and optionally videos) into `~/Pictures/Wallpapers`. Without them hyprpaper shows a black screen.
+1. **Required:** put some wallpapers (images, and optionally videos) into `~/Pictures/Wallpapers`. Without them hyprpaper shows a black screen. A default wallpaper is installed by the installer; add your own to replace it.
 2. **Required:** open `~/.config/hypr/local.lua` and set your keyboard layout, monitors and GPUs (see [Customize](#customize)). On NVIDIA, also uncomment the cursor fix there.
 3. Log out and start the **Hyprland** session from your login manager.
 

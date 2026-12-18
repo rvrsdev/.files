@@ -235,8 +235,12 @@ prepare_files() {
     for d in hypr/scripts waybar/scripts; do
         [[ -d "$REPO/$d" ]] && run chmod +x "$REPO/$d"/*
     done
-    # Folders the config expects
+    # Folders the config expects, plus a default wallpaper so the first login
+    # is not a black screen (assets/wallpaper.png, from the KDE breeze theme)
     run mkdir -p "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots" "$HOME/Videos/Recordings"
+    if [[ ! -e "$HOME/Pictures/Wallpapers"/* ]]; then
+        run cp "$REPO/assets/wallpaper.png" "$HOME/Pictures/Wallpapers/"
+    fi
     # Files that apps rewrite are copied once instead of linked
     for f in "${COPY_ONCE[@]}"; do
         if [[ ! -e "$CONFIG/$f" && -e "$REPO/$f" ]]; then
