@@ -184,6 +184,8 @@ while the hotspot is on, so share an internet connection that comes from a cable
 ### Look
 
 GTK theme, icons, fonts and cursor are set with `nwg-look`. Qt apps follow `hypr/hyprqt6engine.conf`.
+Notifications are dark acrylic: black translucent fill with a 1px white border, blurred
+behind by Hyprland (`swaync/style.css` and the layer rules in `hypr/rules.lua`).
 The prompt is configured in `starship.toml`, the terminal in `alacritty/`, colors of the launcher in `rofi/spotlight.rasi`.
 
 The GTK icon theme is [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set). It is not in the
