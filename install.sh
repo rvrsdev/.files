@@ -292,6 +292,22 @@ setup_git() {
     say "Git identity saved: $name <$email>"
 }
 
+# ── Waycalc ──────────────────────────────────────────────────────────────────
+
+# The calculator (Super+C) is not packaged: install the prebuilt release
+# binary into ~/.local/bin. Skipped when waycalc is already on the PATH.
+install_waycalc() {
+    command -v waycalc >/dev/null 2>&1 && return 0
+    command -v curl >/dev/null 2>&1 || return 0
+    if ask "Install waycalc (calculator, Super+C) from GitHub releases?"; then
+        local bin="$HOME/.local/bin"
+        run mkdir -p "$bin"
+        run curl -fL --progress-bar -o "$bin/waycalc" \
+            https://github.com/rvrsdev/waycalc/releases/download/0.2.0/waycalc
+        run chmod +x "$bin/waycalc"
+    fi
+}
+
 # ── Uninstall ─────────────────────────────────────────────────────────────────
 
 uninstall() {
@@ -360,6 +376,7 @@ fi
 link_all
 prepare_files
 setup_git
+install_waycalc
 if is_arch_based && (( DO_PACKAGES )); then enable_services; fi
 
 cat <<MSG
