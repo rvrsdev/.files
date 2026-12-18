@@ -16,7 +16,7 @@
 window#waybar {
     background-color: #000000;   /* pure black, good for OLED */
     color:            #e5e5e5;
-    border:           2px solid rgba(89, 89, 89, 0.67);
+    border:           2px solid rgba(147, 153, 178, 0.67);
     border-radius:    10px;
 }
 
