@@ -80,9 +80,8 @@ ttf-jetbrains-mono-nerd
 nvidia-prime
 
 [extras]
-# Apps used by the default keybinds
-firefox
-yazi
+# Extra apps for the desktop
+thunar-archive-plugin
 
 [apps]
 # Personal desktop apps. Helium, Zed and Obsidian come from the AUR.

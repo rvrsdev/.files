@@ -108,9 +108,8 @@ To update later: `cd ~/.files && git pull && ./install.sh --no-packages`.
 |---|---|
 | `Super + Return` | Terminal |
 | `Super + Space` | Launcher |
-| `Super + B` | Browser |
+| `Super + B` | Browser (Helium) |
 | `Super + E` | File manager (Thunar) |
-| `Super + Shift + E` | yazi in a terminal |
 | `Super + Shift + V` | Clipboard history |
 | `Super + Q` | Close window |
 | `Super + F` | Fullscreen |

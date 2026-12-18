@@ -154,7 +154,7 @@ install_packages() {
     parse_packages
     resolve_section core
     if ask "Install the NVIDIA helper (prime-run) for dual GPU laptops?"; then resolve_section nvidia; fi
-    if ask "Install the extra apps used by the keybinds (firefox, yazi)?"; then resolve_section extras; fi
+    if ask "Install the extra desktop apps (thunar archive plugins)?"; then resolve_section extras; fi
     if ask "Install the desktop apps (Helium, Zed, Obsidian, Godot, Steam, Telegram, GIMP, mpv)?"; then resolve_section apps; fi
 
     if (( ${#OFFICIAL[@]} )); then
