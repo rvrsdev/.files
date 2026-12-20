@@ -32,6 +32,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/hypr/scripts/power-mode.fish boot")
     hl.exec_cmd("~/.config/hypr/scripts/power-watch.fish &")
 
+    -- Follow the headphones: headset mic when they are plugged in, internal
+    -- mic when not, with a notification on every microphone change
+    hl.exec_cmd("~/.config/hypr/scripts/mic-watch.sh &")
+
     -- Make the external monitor (if any) the primary screen for XWayland games
     hl.exec_cmd("~/.config/hypr/scripts/xwayland-primary.fish &")
     hl.exec_cmd("~/.config/hypr/scripts/xwayland-watch.fish &")

@@ -49,6 +49,9 @@ The bar (left half, then right half):
   the clock is 12-hour with the American date order.
 - **Eco mode** for laptops: on battery it switches to the power-saver profile, drops the screen to about 60 Hz,
   turns off blur and animations, locks sooner and shows a static wallpaper. It switches back when you plug in.
+- **The microphone follows the headphones** (`hypr/scripts/mic-watch.sh`): plugging a headset switches the
+  default input to its mic (Bluetooth and USB headsets too), unplugging returns to the previous mic —
+  with a notification on every change.
 - **Wallpapers**: static images (hyprpaper) or animated videos (mpvpaper), switched with a key.
 - **Launcher, clipboard history and power menu** in rofi.
 - **Screenshots**: select an area (copied right away, then edit it in satty) or capture the focused monitor (copied and saved).
@@ -226,7 +229,7 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
 | Folder or file | What it is |
 |---|---|
 | `hypr/` | Hyprland config (`hyprland.lua` loads the other files), hypridle, hyprlock, and `scripts/` |
-| `hypr/scripts/` | Wallpaper, power mode, screenshot and XWayland helpers (fish) |
+| `hypr/scripts/` | Wallpaper, power mode, screenshot, microphone and XWayland helpers |
 | `waybar/` | Bar layout, style and the scripts behind the modules |
 | `rofi/` | Launcher, clipboard and power menu themes |
 | `alacritty/`, `fish/`, `starship.toml` | Terminal, shell and prompt |
