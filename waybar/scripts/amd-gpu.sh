@@ -33,5 +33,5 @@ elif [[ "$temp" != "N/A" && "$temp" -ge 80 ]]; then
     class="warning"
 fi
 
-printf '{"text":"AMD %s%% %s°","tooltip":"AMD GPU | Usage: %s%% | Temp: %s°C","class":"%s"}\n' \
+printf '{"text":"amd %s%% %s°","tooltip":"AMD GPU | Usage: %s%% | Temp: %s°C","class":"%s"}\n' \
     "$usage" "$temp" "$usage" "$temp" "$class"

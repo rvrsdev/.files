@@ -1,10 +1,44 @@
 // Zed: GitHub Dark theme and JetBrainsMono, matching the rest of the desktop.
 {
-    "theme": "GitHub Dark",
+    "ui_font_weight": 400.0,
+    "agent": {
+        "tool_permissions": {
+            "default": "allow",
+            "tools": {}
+        },
+        "sandbox_permissions": {
+            "allow_fs_write_all": false
+        },
+        "default_model": {
+            "provider": "openrouter",
+            "model": "z-ai/glm-5.3-flash",
+            "enable_thinking": true,
+            "effort": "max"
+        },
+        "threads_sidebar": {
+            "position": "right"
+        },
+        "dock": "right",
+        "favorite_models": [],
+        "model_parameters": []
+    },
+    "project_panel": {
+        "dock": "left"
+    },
+    "icon_theme": {
+        "mode": "dark",
+        "light": "Zed (Default)",
+        "dark": "Zed (Default)"
+    },
+    "theme": {
+        "mode": "dark",
+        "light": "One Light",
+        "dark": "Ayu Dark"
+    },
     "buffer_font_family": "JetBrainsMono Nerd Font Mono",
-    "buffer_font_size": 12,
+    "buffer_font_size": 16.0,
     "ui_font_family": "JetBrainsMono Nerd Font",
-    "ui_font_size": 13,
+    "ui_font_size": 15.0,
     "terminal": {
         "font_family": "JetBrainsMono Nerd Font Mono",
         "font_size": 12

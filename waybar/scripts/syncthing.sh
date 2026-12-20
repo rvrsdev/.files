@@ -3,7 +3,7 @@
 # Hidden when syncthing is not running.
 
 if pgrep -x syncthing >/dev/null 2>&1; then
-    printf '{"text":"SYNC [ON]","tooltip":"Syncthing running. Click to open the web UI","class":"on"}\n'
+    printf '{"text":"sync","tooltip":"Syncthing running. Click to open the web UI","class":"on"}\n'
 else
     printf '{"text":""}\n'
 fi

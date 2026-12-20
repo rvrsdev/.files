@@ -53,15 +53,15 @@ end
 if test "$argv[1]" = status
     if test -f $flag
         if test -f $override
-            echo '{"text":"[ECO]","tooltip":"Eco mode (manual). Click to switch to normal","class":"eco"}'
+            echo '{"text":"eco","tooltip":"Eco mode (manual). Click to switch to normal","class":"eco"}'
         else
-            echo '{"text":"[ECO]","tooltip":"Eco mode (automatic, on battery). Click to switch to normal","class":"eco"}'
+            echo '{"text":"eco","tooltip":"Eco mode (automatic, on battery). Click to switch to normal","class":"eco"}'
         end
     else
         if test -f $override
-            echo '{"text":"[FULL]","tooltip":"Normal mode (manual). Click to switch to eco","class":"full"}'
+            echo '{"text":"full","tooltip":"Normal mode (manual). Click to switch to eco","class":"full"}'
         else
-            echo '{"text":"[FULL]","tooltip":"Normal mode (automatic). Click to switch to eco","class":"full"}'
+            echo '{"text":"full","tooltip":"Normal mode (automatic). Click to switch to eco","class":"full"}'
         end
     end
     exit 0

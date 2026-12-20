@@ -67,7 +67,7 @@ pacman-contrib
 
 # Look: themes, cursors and fonts
 adw-gtk-theme
-capitaine-cursors
+apple_cursor
 nwg-look
 xsettingsd
 breeze

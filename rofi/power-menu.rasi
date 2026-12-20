@@ -6,8 +6,8 @@ configuration {
 }
 
 * {
-    bg:      #0d0d0d;
-    bg-alt:  #1a1a1a;
+    bg:      rgba ( 0, 0, 0, 85 % );
+    bg-alt:  rgba ( 255, 255, 255, 10 % );
     fg:      #e0e0e0;
     border:  #333333;
     muted:   #666666;
@@ -19,7 +19,6 @@ window {
     background-color: @bg;
     border:           1px solid;
     border-color:     @border;
-    border-radius:    4px;
     width:            240px;
     padding:           12px;
 }
@@ -41,7 +40,6 @@ element {
     background-color: transparent;
     text-color:        @muted;
     padding:            8px 10px;
-    border-radius:      4px;
 }
 
 element selected {

@@ -13,7 +13,7 @@ local launcher_theme = rawget(_G, "LAUNCHER_THEME") or "spotlight.rasi"
 hl.bind("SUPER + RETURN",        hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + SPACE",         hl.dsp.exec_cmd("rofi -show drun -modi drun -theme ~/.config/rofi/" .. launcher_theme))
 hl.bind("SUPER + B",             hl.dsp.exec_cmd(browser))
-hl.bind("SUPER + B",             hl.dsp.exec_cmd(browser))
+hl.bind("SUPER + E",             hl.dsp.exec_cmd(files))
 hl.bind("SUPER + SHIFT + P",     hl.dsp.exec_cmd("hyprpicker -a"))   -- pick a color, hex copied to the clipboard
 -- Clipboard history (filled by the wl-paste watchers started in autostart.lua)
 hl.bind("SUPER + SHIFT + V",     hl.dsp.exec_cmd("bash -c 'cliphist list | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/cliphist.rasi | cliphist decode | wl-copy'"))
@@ -23,10 +23,6 @@ hl.bind("SUPER + SHIFT + W",     hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpap
 hl.bind("SUPER + ALT + W",       hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.fish toggle"))   -- static <-> animated
 
 -- ── Screenshots ──────────────────────────────────────────────────────────────
--- Alt+S: select an area, it is copied at once and opens in the satty editor (no automatic save).
--- Alt+Shift+S: focused monitor, copied and saved to ~/Pictures/Screenshots without an editor.
-hl.bind("SUPER + ALT + S",           hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish region"))
-hl.bind("SUPER + ALT + SHIFT + S",   hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish screen"))
 hl.bind("PRINT",                     hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish region"))
 hl.bind("SHIFT + PRINT",             hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish screen"))
 

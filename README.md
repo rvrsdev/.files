@@ -45,7 +45,8 @@ The bar (left half, then right half):
 
 - **Hyprland 0.57+ with the Lua config**, split into small files (`hypr/*.lua`) with comments.
 - **Waybar** with CPU, GPU (AMD and NVIDIA, hidden when you have none), memory, volume, microphone, brightness,
-  battery, network, updates, hotspot, screen recorder and a power menu.
+  battery, network, updates, hotspot, screen recorder and a power menu. A compact 10px text-only bar;
+  the clock is 12-hour with the American date order.
 - **Eco mode** for laptops: on battery it switches to the power-saver profile, drops the screen to about 60 Hz,
   turns off blur and animations, locks sooner and shows a static wallpaper. It switches back when you plug in.
 - **Wallpapers**: static images (hyprpaper) or animated videos (mpvpaper), switched with a key.
@@ -54,7 +55,10 @@ The bar (left half, then right half):
 - **Hotspot** button that uses NetworkManager (no sudo).
 - **Syncthing** file sync: starts with the session, a bar button opens the web UI.
 - **Lock screen and idle handling** with hyprlock and hypridle.
-- **Theme**: GitHub dark colors, adw-gtk3-dark for GTK, Breeze dark colors for Qt, Starship prompt in fish.
+- **Theme**: GitHub dark colors, adw-gtk3-dark for GTK with the monochrome YAMIS icons, macOS cursors,
+  Breeze dark colors for Qt, Starship prompt in fish.
+- **Flat and translucent**: no rounded corners anywhere (GTK apps included), and every floating surface —
+  the bar, terminal, notifications, launcher — is black at 85% opacity.
 - **Works on one or two GPUs** and any number of monitors. Machine specific settings live in one file, `hypr/local.lua`.
 
 ## Requirements
@@ -72,6 +76,7 @@ The bar (left half, then right half):
 ```sh
 git clone https://github.com/rvrsdev/.files.git ~/.files
 cd ~/.files
+git switch custom
 ./install.sh
 ```
 
@@ -151,7 +156,8 @@ Everything in it is commented out; uncomment what you need:
 - **Japanese input**: with fcitx5 + mozc (the installer asks), `Ctrl + Space` toggles romaji
   typing in any app: `i` becomes `い`, space picks kanji candidates, Enter confirms.
 - **Monitors**: resolution, refresh rate, position and scale. List them with `hyprctl monitors`.
-- **Two GPUs**: which GPU draws the desktop, and a launcher that runs apps on the NVIDIA GPU.
+- **Two GPUs**: which GPU draws the desktop, and a launcher that runs apps on the NVIDIA GPU
+  (`Super + Alt + Space`).
 - **NVIDIA tweaks** such as the cursor fix.
 - **Extra programs** to start with the session.
 
@@ -189,7 +195,9 @@ while the hotspot is on, so share an internet connection that comes from a cable
 
 ### Look
 
-GTK theme, icons, fonts and cursor are set with `nwg-look`. Qt apps follow `hypr/hyprqt6engine.conf`.
+GTK theme, icons, fonts and cursor are set with `nwg-look` and served to apps by `xsettingsd`
+(started in `hypr/autostart.lua`); the values live in `xsettingsd/xsettingsd.conf` and
+`gtk-*/settings.ini`. Qt apps follow `hypr/hyprqt6engine.conf`.
 One font everywhere: JetBrainsMono Nerd Font — fontconfig maps `sans-serif`, `serif` and
 `monospace` to it, and GTK, Qt and the terminal use it directly.
 Notifications are dark acrylic: black translucent fill with a 1px white border, blurred
@@ -197,6 +205,17 @@ behind by Hyprland (`swaync/style.css` and the layer rules in `hypr/rules.lua`).
 The login screen (SDDM) uses the theme in `sddm/`; sync its background with the desktop
 wallpaper using `~/.config/hypr/scripts/sddm-background.fish`.
 The prompt is configured in `starship.toml`, the terminal in `alacritty/`, colors of the launcher in `rofi/spotlight.rasi`.
+
+Everything is flat and translucent. There are no rounded corners anywhere: the GTK theme is
+flattened by `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`, and rofi, swaync, swayosd, hyprlock and
+the SDDM panel simply do not set one. Every floating surface — the bar, the terminal
+(`opacity = 0.85` in `alacritty/alacritty.toml`), notifications, the control center, rofi
+windows, tooltips and tray menus — is black at 85% opacity, so the wallpaper shows through
+all of it equally.
+The cursor is macOS (`apple_cursor` from the AUR). The white dark-mode variant `macOS-White`
+is installed too; pick it in `nwg-look` or with `hyprctl setcursor macOS-White 24`.
+Animations are short and snappy (`hypr/looks.lua`), and workspaces 1–5 are persistent:
+they always exist and always show in the bar.
 
 The GTK icon theme is [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set),
 installed from the AUR by the installer (`yamis-icon-theme-git`). To pick another icon theme,
@@ -211,7 +230,7 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
 | `waybar/` | Bar layout, style and the scripts behind the modules |
 | `rofi/` | Launcher, clipboard and power menu themes |
 | `alacritty/`, `fish/`, `starship.toml` | Terminal, shell and prompt |
-| `gtk-3.0/`, `gtk-4.0/`, `xsettingsd/`, `nwg-look/`, `fontconfig/` | GTK, cursor and font settings |
+| `gtk-3.0/`, `gtk-4.0/`, `xsettingsd/`, `nwg-look/`, `fontconfig/` | GTK, cursor and font settings, plus the square-corner overrides (`gtk.css`) |
 | `swayosd/`, `satty/` | On-screen display and screenshot editor |
 | `btop/`, `fastfetch/`, `micro/` | System monitor, system info and text editor |
 | `zed/` | Zed editor theme and fonts (GitHub Dark, JetBrainsMono) |
@@ -223,6 +242,10 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
 - **Hyprland shows an error bar or settings do not apply**: run `hyprctl configerrors`.
 - **Black screen instead of a wallpaper**: `~/Pictures/Wallpapers` is empty, or hyprpaper is not installed.
 - **Missing icons in GTK apps**: install an icon theme and select it in `nwg-look` (see [Look](#look)).
+- **GTK apps look like default Adwaita (wrong theme or icons)**: the theme name in
+  `xsettingsd/xsettingsd.conf` and `gtk-*/settings.ini` must match the folder name in
+  `/usr/share/icons` exactly — the YAMIS package installs `yet-another-monochrome-icon-set`,
+  not `YAMIS`. Also check that `xsettingsd` is running.
 - **GTK text is too big or too small**: `gtk-3.0/settings.ini` contains `gtk-xft-dpi=117964`, tuned for the
   author's laptop screen. Delete that line, or set the value with `nwg-look`.
 - **Hotspot: devices connect but get no IP address (169.254.x.x) or no internet**: a firewall blocks the hotspot.

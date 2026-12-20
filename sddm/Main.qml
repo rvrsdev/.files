@@ -59,7 +59,6 @@ Rectangle {
         anchors.centerIn: parent
         width: Math.max(320, mainColumn.implicitWidth + 50)
         height: Math.max(320, mainColumn.implicitHeight + 50)
-        radius: 10
         border.color: "white"
         border.width: 1
         color: "#A6000000"   // translucent black, the wallpaper shows through

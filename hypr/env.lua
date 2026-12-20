@@ -1,11 +1,12 @@
 -- Environment variables for every program started by Hyprland.
 -- GPU related variables are not set here, see local.example.lua.
 
--- Cursor theme and size (package: capitaine-cursors)
+-- Cursor theme and size (macOS cursors, package: apple_cursor;
+-- the white dark-mode variant is installed as "macOS-White")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "capitaine-cursors")
-hl.env("HYPRCURSOR_THEME", "capitaine-cursors")
+hl.env("XCURSOR_THEME", "macOS")
+hl.env("HYPRCURSOR_THEME", "macOS")
 
 -- Prefer Wayland, fall back to X11 when an app does not support it
 hl.env("GDK_BACKEND", "wayland,x11,*")

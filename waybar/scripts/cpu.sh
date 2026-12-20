@@ -39,5 +39,5 @@ elif [[ "$usage" -ge 70 || ( "$temp" != "N/A" && "$temp" -ge 75 ) ]]; then
     class="warning"
 fi
 
-printf '{"text":"CPU %s%% %s°","tooltip":"Usage: %s%% | Temp: %s°C","class":"%s"}\n' \
+printf '{"text":"cpu %s%% %s°","tooltip":"Usage: %s%% | Temp: %s°C","class":"%s"}\n' \
     "$usage" "$temp" "$usage" "$temp" "$class"

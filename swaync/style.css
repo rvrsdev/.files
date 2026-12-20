@@ -10,9 +10,8 @@
 }
 
 .notification {
-    border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.85);
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.85);
     padding: 6px 10px;
     margin: 8px;
 }
@@ -25,25 +24,40 @@
 .close-button {
     background: rgba(255, 255, 255, 0.12);
     color: #e6edf3;
-    border-radius: 6px;
+    border: none;
+    border-radius: 0;
     margin: 4px;
 }
 
 .notification-action {
     background: rgba(255, 255, 255, 0.08);
     color: #e6edf3;
-    border-radius: 6px;
+    border: none;
+    border-radius: 0;
 }
 
 .notification-action:hover {
     background: rgba(255, 255, 255, 0.16);
 }
 
-/* Control center (the panel opened from the bar) */
+/* Control center (the panel opened from the bar). The default GTK buttons
+   (Clear All and friends) would be opaque rounded patches on the translucent
+   panel, so they get the same flat white overlays as everything else. */
+.widget-title > button {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e6edf3;
+    border: none;
+    border-radius: 0;
+}
+
+.widget-title > button:hover,
+.widget-title > button:focus {
+    background: rgba(255, 255, 255, 0.16);
+}
+
 .control-center {
-    border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.85);
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.85);
     margin: 8px;
 }
 

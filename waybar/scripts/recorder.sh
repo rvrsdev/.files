@@ -7,9 +7,9 @@ mkdir -p "$RECORDINGS_DIR"
 
 status() {
     if pgrep -x wf-recorder &>/dev/null; then
-        printf '{"text":"[●REC]","tooltip":"Recording — click to stop","class":"recording"}\n'
+        printf '{"text":"●rec","tooltip":"Recording — click to stop","class":"recording"}\n'
     else
-        printf '{"text":"[REC]","tooltip":"Click to start recording","class":"stopped"}\n'
+        printf '{"text":"rec","tooltip":"Click to start recording","class":"stopped"}\n'
     fi
 }
 

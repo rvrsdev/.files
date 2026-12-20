@@ -7,6 +7,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user start graphical-session.target")
 
+    -- XSettings daemon: serves the GTK theme, icons and fonts from
+    -- xsettingsd.conf to GTK apps (Thunar, file dialogs, tray menus)
+    hl.exec_cmd("xsettingsd &")
+
     -- Idle handling: lock, then screen off. On laptops power-mode.fish restarts it
     -- with a shorter timeout config when eco mode is active.
     hl.exec_cmd("hypridle &")
@@ -47,5 +51,5 @@ hl.on("hyprland.start", function()
     -- Started only when fcitx5 is installed.
     hl.exec_cmd("command -v fcitx5 >/dev/null 2>&1 && fcitx5 -d --replace &")
 
-    hl.exec_cmd("hyprctl setcursor capitaine-cursors 24")
+    hl.exec_cmd("hyprctl setcursor macOS 24")
 end)

@@ -7,9 +7,9 @@
     text-color:            #e0e0e0;
     border-color:          #333333;
     faded-text-color:     #666666;
-    normal-background:    #0d0d0d;
-    alternate-background: #1a1a1a;
-    selected-background:  #1a1a1a;
+    normal-background:    rgba ( 0, 0, 0, 85 % );
+    alternate-background: rgba ( 255, 255, 255, 4 % );
+    selected-background:  rgba ( 255, 255, 255, 10 % );
     scrollbar-color:      #333333;
 }
 
@@ -18,7 +18,6 @@ window {
     location:            center;
     anchor:              center;
     width:               640px;
-    border-radius:       4px;
     border:              1px;
     border-color:        var(border-color);
 }
@@ -58,7 +57,6 @@ element {
     padding:            10px 16px;
     spacing:            12px;
     background-color:   transparent;
-    border-radius:      4px;
     text-color:         var(faded-text-color);
     border:             0px 0px 1px 0px;
     border-color:       #333333;

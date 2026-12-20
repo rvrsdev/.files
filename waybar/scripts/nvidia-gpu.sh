@@ -17,13 +17,13 @@ if [[ -z "$dev" ]]; then
 fi
 
 if ! command -v nvidia-smi &>/dev/null; then
-    printf '{"text":"NV N/A","tooltip":"nvidia-smi not found","class":"normal"}\n'
+    printf '{"text":"nv n/a","tooltip":"nvidia-smi not found","class":"normal"}\n'
     exit 0
 fi
 
 # If the GPU is asleep, do not wake it up by calling nvidia-smi
 if [[ "$(cat "$dev/power/runtime_status" 2>/dev/null)" == "suspended" ]]; then
-    printf '{"text":"NV sleep","tooltip":"NVIDIA GPU is asleep (saving battery)","class":"normal"}\n'
+    printf '{"text":"nv sleep","tooltip":"NVIDIA GPU is asleep (saving battery)","class":"normal"}\n'
     exit 0
 fi
 
@@ -34,8 +34,10 @@ IFS=, read -r usage temp vram_used vram_total name < <(
 )
 usage="${usage%%.*}"
 temp="${temp%%.*}"
-if [[ -z "$usage" ]]; then
-    printf '{"text":"NV N/A","tooltip":"nvidia-smi failed","class":"normal"}\n'
+# nvidia-smi prints errors to stdout, so a driver failure would otherwise end up
+# parsed as the usage value and shown in the bar. Accept numbers only.
+if [[ ! "$usage" =~ ^[0-9]+$ ]]; then
+    printf '{"text":"nv n/a","tooltip":"nvidia-smi failed","class":"normal"}\n'
     exit 0
 fi
 
@@ -57,5 +59,5 @@ elif [[ "$vram_pct" -ge 85 && "$class" == "normal" ]]; then
     class="warning"
 fi
 
-printf '{"text":"NV %s%% %s° %sG","tooltip":"%s | Usage: %s%% | Temp: %s°C | VRAM: %s / %s G (%s%%)","class":"%s"}\n' \
-    "$usage" "$temp" "$vram_used_g" "$name" "$usage" "$temp" "$vram_used_g" "$vram_total_g" "$vram_pct" "$class"
+printf '{"text":"nv %s%% %s°","tooltip":"%s | Usage: %s%% | Temp: %s°C | VRAM: %s / %s G (%s%%)","class":"%s"}\n' \
+    "$usage" "$temp" "$name" "$usage" "$temp" "$vram_used_g" "$vram_total_g" "$vram_pct" "$class"
