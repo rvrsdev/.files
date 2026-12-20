@@ -1,12 +1,59 @@
 /* swaync: dark acrylic notifications — black translucent fill, 1px white border.
    The blur behind them comes from the Hyprland layer rules (hypr/rules.lua). */
 
+/* swaync loads its own default stylesheet on top of which this file is applied.
+   The defaults are built on CSS variables, so overriding them here squares and
+   darkens every widget at once (cards, panel, hover states, shadows). */
+:root {
+    --border-radius: 0;
+    --notification-shadow: none;
+    --cc-bg: rgba(0, 0, 0, 0.85);
+    --noti-bg: 0, 0, 0;
+    --noti-bg-alpha: 0.85;
+    --noti-bg-darker: rgb(0, 0, 0);
+    --noti-bg-hover: rgba(255, 255, 255, 0.08);
+    --noti-bg-focus: rgba(255, 255, 255, 0.08);
+    --bg-selected: rgba(255, 255, 255, 0.16);
+}
+
 .floating-notifications.background {
     background: transparent;
 }
 
 .notification-row {
     outline: none;
+    border-radius: 0;
+}
+
+.notification-row:hover,
+.notification-row:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 0;
+}
+
+/* libadwaita rounds windows, switches and scrollbars by default; this file
+   is application-level CSS, so it wins over the theme and keeps it all flat. */
+window {
+    border-radius: 0;
+}
+
+switch {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    border-radius: 0;
+}
+
+switch:checked {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+switch slider {
+    background: #e6edf3;
+    border-radius: 0;
+}
+
+scrollbar slider {
+    border-radius: 0;
 }
 
 .notification {
