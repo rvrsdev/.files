@@ -17,12 +17,9 @@ The bar (left half, then right half):
     <td align="center" valign="top"><img src="assets/screenshots/launcher-nvidia.png" alt="Launcher on the NVIDIA GPU"><br><sub>Launcher for the NVIDIA GPU (dual GPU laptops)</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="assets/screenshots/clipboard.png" alt="Clipboard history"><br><sub>Clipboard history</sub></td>
     <td align="center" valign="top"><img src="assets/screenshots/power-menu.png" alt="Power menu"><br><sub>Power menu</sub></td>
   </tr>
 </table>
-
-![Lock screen](assets/screenshots/lockscreen.png)
 
 ## Table of contents
 
@@ -57,6 +54,7 @@ The bar (left half, then right half):
 - **Screenshots**: select an area (copied right away, then edit it in satty) or capture the focused monitor (copied and saved).
 - **Hotspot** button that uses NetworkManager (no sudo).
 - **Syncthing** file sync: starts with the session, a bar button opens the web UI.
+- **Tailscale** mesh VPN: the service starts at boot, log in once with `tailscale up` (it prints a browser link).
 - **Lock screen and idle handling** with hyprlock and hypridle.
 - **Theme**: GitHub dark colors, adw-gtk3-dark for GTK with the monochrome YAMIS icons, macOS cursors,
   Breeze dark colors for Qt, Starship prompt in fish.
@@ -274,6 +272,10 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
   `OPENROUTER_API_KEY`) in the environment Zed starts from; env keys take precedence over stored ones.
 - **Cursor invisible or flickering on NVIDIA**: uncomment the `no_hardware_cursors` line in `~/.config/hypr/local.lua`.
 - **No Waybar module for brightness or battery**: the module hides itself on computers without a backlight or battery.
+- **Tailscale peers only connect through relays (DERP), or MagicDNS does not resolve**: two common causes.
+  A firewall dropping UDP 41641 forces relays; allow it with `sudo ufw allow 41641/udp`. And on Arch based systems
+  `/etc/resolv.conf` must be a symlink to the systemd-resolved stub or MagicDNS breaks when NetworkManager rewrites it
+  (check with `ls -l /etc/resolv.conf`; fix with `sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`).
 - **Hibernate, login screen scaling and other system level problems**: see [`docs/system-notes.md`](docs/system-notes.md).
 
 This setup was built and tested on one laptop (CachyOS, AMD + NVIDIA). Problems on other hardware are expected, and
