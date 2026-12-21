@@ -236,7 +236,7 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
 | `gtk-3.0/`, `gtk-4.0/`, `xsettingsd/`, `nwg-look/`, `fontconfig/` | GTK, cursor and font settings, plus the square-corner overrides (`gtk.css`) |
 | `swayosd/`, `satty/` | On-screen display and screenshot editor |
 | `btop/`, `fastfetch/`, `micro/` | System monitor, system info and text editor |
-| `zed/` | Zed editor theme and fonts (GitHub Dark, JetBrainsMono) |
+| `zed/` | Zed editor settings — Ayu Dark theme and JetBrainsMono |
 | `packages.txt`, `install.sh` | Package list and installer |
 | `docs/` | Notes for system level setup (login screen, hibernate) |
 
@@ -260,6 +260,18 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
   sudo ufw allow in on wlan0 to any port 53
   sudo ufw route allow in on wlan0 out on enp3s0
   ```
+- **Zed forgets model API keys after restarting**: Zed keeps them in the OS keychain, not in `zed/settings.json`.
+  KDE's `ksecretd` provides the Secret Service but does not register the standard D-Bus activation name by default.
+  Add `~/.local/share/dbus-1/services/org.freedesktop.secrets.service` with:
+
+  ```ini
+  [D-BUS Service]
+  Name=org.freedesktop.secrets
+  Exec=/usr/bin/ksecretd
+  ```
+
+  Then re-enter the key in Zed's provider settings. Alternatively, export `<PROVIDER>_API_KEY` (for example
+  `OPENROUTER_API_KEY`) in the environment Zed starts from; env keys take precedence over stored ones.
 - **Cursor invisible or flickering on NVIDIA**: uncomment the `no_hardware_cursors` line in `~/.config/hypr/local.lua`.
 - **No Waybar module for brightness or battery**: the module hides itself on computers without a backlight or battery.
 - **Hibernate, login screen scaling and other system level problems**: see [`docs/system-notes.md`](docs/system-notes.md).

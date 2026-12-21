@@ -1,4 +1,7 @@
-// Zed: GitHub Dark theme and JetBrainsMono, matching the rest of the desktop.
+// Zed global settings, linked into ~/.config/zed/settings.json by install.sh.
+// Model API keys do not belong here: Zed reads them from <PROVIDER>_API_KEY in its
+// environment or stores them in the OS keychain (Secret Service) when entered in
+// the provider settings UI.
 {
     "ui_font_weight": 400.0,
     "agent": {
@@ -19,7 +22,14 @@
             "position": "right"
         },
         "dock": "right",
-        "favorite_models": [],
+        "favorite_models": [
+            {
+                "provider": "openrouter",
+                "model": "z-ai/glm-5.3-flash",
+                "enable_thinking": true,
+                "effort": "max"
+            }
+        ],
         "model_parameters": []
     },
     "project_panel": {
