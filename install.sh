@@ -417,8 +417,10 @@ link_all
 prepare_files
 setup_git
 install_waycalc
-install_sddm_theme
+# enable_services first: on a fresh machine it may install SDDM, and the
+# theme below is only offered when SDDM is actually present
 if is_arch_based && (( DO_PACKAGES )); then enable_services; fi
+install_sddm_theme
 
 cat <<MSG
 
