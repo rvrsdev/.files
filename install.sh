@@ -253,6 +253,55 @@ prepare_files() {
     fi
 }
 
+# Point the syncthing sync listener at the tailscale address and turn off
+# public discovery, relays and NAT traversal, so file sync only ever flows
+# through the VPN. The web UI stays on 127.0.0.1. Safe to re-run.
+configure_syncthing_tailnet() {
+    if (( DRY_RUN )); then
+        say "[dry-run] would bind syncthing to the tailscale address and disable relays"
+        return 0
+    fi
+    local ip="" attempt
+    for attempt in $(seq 1 15); do
+        ip=$(tailscale ip -4 2>/dev/null | head -1 || true)
+        [[ -n "$ip" ]] && break
+        if (( attempt % 5 == 0 )); then
+            say "waiting for tailscale (log in with: sudo tailscale up)"
+        fi
+        sleep 2
+    done
+    if [[ -z "$ip" ]]; then
+        warn "No tailscale IP after 30 seconds - log in with 'sudo tailscale up' and re-run the installer."
+        return 0
+    fi
+    python3 - "$ip" <<'PYEOF'
+import json, pathlib, re, sys, urllib.request
+
+ip = sys.argv[1]
+base = "http://127.0.0.1:8384"
+cfg = pathlib.Path.home() / ".local/state/syncthing/config.xml"
+if not cfg.exists():
+    cfg = pathlib.Path.home() / ".config/syncthing/config.xml"
+key = re.search(r"<apikey>([^<]+)</apikey>", cfg.read_text()).group(1)
+
+def call(path, payload=None):
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(base + path, data=data,
+        method="PUT" if payload is not None else "GET",
+        headers={"X-API-Key": key, "Content-Type": "application/json"})
+    body = urllib.request.urlopen(req, timeout=15).read()
+    return json.loads(body) if body else None
+
+opt = call("/rest/config/options")
+opt["listenAddresses"] = [f"tcp://{ip}:22000"]
+opt["relaysEnabled"] = False
+opt["globalAnnounceEnabled"] = False
+opt["natEnabled"] = False
+call("/rest/config/options", opt)
+print(f"   syncthing now syncs only over tailscale (listener: {ip}:22000)")
+PYEOF
+}
+
 enable_services() {
     command -v systemctl >/dev/null 2>&1 || return 0
     if ask "Enable NetworkManager and power-profiles-daemon now?"; then
@@ -261,6 +310,37 @@ enable_services() {
     # User service, no sudo needed. The bar button opens the web UI.
     if ask "Enable syncthing (file sync) now?"; then
         run systemctl --user enable --now syncthing.service
+    fi
+    # Login happens once by hand: 'tailscale up' prints a URL that works in
+    # a browser on any device, and waits until the login is finished.
+    if command -v tailscale >/dev/null 2>&1; then
+        if ask "Enable tailscale (mesh VPN) now?"; then
+            run sudo systemctl enable --now tailscaled
+            if ! tailscale ip -4 >/dev/null 2>&1; then
+                if ask "Log in to tailscale now (prints a link to open on any device)?"; then
+                    run sudo tailscale up
+                else
+                    warn "Skipped. Log in later with: sudo tailscale up"
+                fi
+            fi
+        fi
+    fi
+    # ufw drops unsolicited traffic by default; without these rules syncthing
+    # peers cannot dial in and tailscale falls back to slow relays.
+    if command -v ufw >/dev/null 2>&1 && ask "Open the firewall for tailscale and syncthing (ufw)?"; then
+        run sudo ufw allow 41641/udp comment tailscale
+        run sudo ufw allow in on tailscale0 comment tailscale
+        run sudo ufw allow 22000/tcp comment syncthing
+        run sudo ufw allow 22000/udp comment syncthing
+        run sudo ufw allow 21027/udp comment syncthing-discovery
+    fi
+    # Keep file sync inside the VPN: the syncthing listener moves to the
+    # tailscale address, public discovery and relays go off. Only when the
+    # user service is running (the settings go through its web API).
+    if systemctl --user is-active --quiet syncthing.service 2>/dev/null; then
+        if ask "Confine syncthing to the tailscale network (recommended)?"; then
+            configure_syncthing_tailnet || warn "Could not configure syncthing automatically - set the listen address to your tailscale IP in the web UI: http://127.0.0.1:8384"
+        fi
     fi
     # fish is the shell the config is written for; without chsh the login
     # shell stays whatever the distro set (usually bash).

@@ -30,7 +30,7 @@
         "custom/pacman",
         "custom/recorder",
         // "idle_inhibitor"
-        "custom/syncthing",
+        "custom/ts-sync",
         "tray",
         "custom/notifications",
         "custom/power",
@@ -201,9 +201,11 @@
         "tooltip": false
     },
 
-    // Syncthing file sync. Click opens the web UI (http://127.0.0.1:8384)
-    "custom/syncthing": {
-        "exec": "~/.config/waybar/scripts/syncthing.sh",
+    // Tailscale + Syncthing status. "ts" is the tailnet (✗ = down / not
+    // logged in), "sync" is Syncthing (⇅ = transferring, ! = out of sync,
+    // ✗ = unreachable). Click opens the web UI (http://127.0.0.1:8384)
+    "custom/ts-sync": {
+        "exec": "~/.config/waybar/scripts/ts-sync.sh",
         "return-type": "json",
         "interval": 10,
         "on-click": "xdg-open http://127.0.0.1:8384",

@@ -40,7 +40,7 @@ window#waybar {
 #custom-recorder,
 #idle-inhibitor,
 #custom-notifications,
-#custom-syncthing,
+#custom-ts-sync,
 #language,
 #tray,
 #custom-power {
@@ -65,7 +65,7 @@ window#waybar {
 #custom-pacman:hover,
 #custom-recorder:hover,
 #idle-inhibitor:hover,
-#custom-syncthing:hover,
+#custom-ts-sync:hover,
 #tray:hover {
   background-color: alpha(@white, 0.08);
 }
@@ -104,6 +104,10 @@ window#waybar {
 #custom-cpu.warning, #custom-amd-gpu.warning, #custom-nvidia-gpu.warning, #memory.warning, #custom-pacman.warning { color: @highlight; }
 #custom-cpu.critical, #custom-amd-gpu.critical, #custom-nvidia-gpu.critical, #memory.critical, #custom-pacman.critical { color: @white; font-weight: 700; }
 #custom-pacman.updated { color: @accent; }
+
+/* VPN / sync: active transfer is bright, a broken part is loud */
+#custom-ts-sync.syncing { color: @highlight; }
+#custom-ts-sync.down    { color: @white; font-weight: 700; }
 
 /* Audio muted, network down, recorder idle: quiet on purpose */
 #wireplumber.muted, #custom-mic.muted, #network.disconnected, #custom-recorder.stopped { color: @accent; }
