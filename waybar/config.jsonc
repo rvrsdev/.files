@@ -29,6 +29,7 @@
         // "custom/hotspot",
         "custom/pacman",
         "custom/recorder",
+        "custom/sudo",
         // "idle_inhibitor"
         "custom/ts-sync",
         "tray",
@@ -178,6 +179,16 @@
         "interval": 2,
         "signal": 9,
         "on-click": "~/.config/waybar/scripts/recorder.sh toggle",
+        "tooltip": true
+    },
+
+    // Passwordless sudo (NOPASSWD) toggle. Click to turn on or off, see scripts/sudo-toggle.sh
+    "custom/sudo": {
+        "exec": "~/.config/waybar/scripts/sudo-toggle.sh",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.config/waybar/scripts/sudo-toggle.sh toggle",
         "tooltip": true
     },
 

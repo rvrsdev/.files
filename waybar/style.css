@@ -38,6 +38,7 @@ window#waybar {
 #custom-hotspot,
 #custom-pacman,
 #custom-recorder,
+#custom-sudo,
 #idle-inhibitor,
 #custom-notifications,
 #custom-ts-sync,
@@ -64,6 +65,7 @@ window#waybar {
 #network:hover,
 #custom-pacman:hover,
 #custom-recorder:hover,
+#custom-sudo:hover,
 #idle-inhibitor:hover,
 #custom-ts-sync:hover,
 #tray:hover {
@@ -109,15 +111,15 @@ window#waybar {
 #custom-ts-sync.syncing { color: @highlight; }
 #custom-ts-sync.down    { color: @white; font-weight: 700; }
 
-/* Audio muted, network down, recorder idle: quiet on purpose */
-#wireplumber.muted, #custom-mic.muted, #network.disconnected, #custom-recorder.stopped { color: @accent; }
+/* Audio muted, network down, recorder idle, sudo off: quiet on purpose */
+#wireplumber.muted, #custom-mic.muted, #network.disconnected, #custom-recorder.stopped, #custom-sudo.off { color: @accent; }
 
 /* Battery */
 #battery.charging, #battery.plugged { color: @highlight; }
 #battery.critical:not(.charging) { color: @white; font-weight: 700; }
 
 /* Active toggles stand out */
-#idle-inhibitor.activated, #custom-recorder.recording, #custom-powermode.eco { color: @white; font-weight: 700; }
+#idle-inhibitor.activated, #custom-recorder.recording, #custom-powermode.eco, #custom-sudo.on { color: @white; font-weight: 700; }
 
 /* The power button inverts on hover */
 #custom-power {

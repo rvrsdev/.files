@@ -33,6 +33,7 @@ The bar (left half, then right half):
   - [Clipboard history](#clipboard-history)
   - [Wallpapers](#wallpapers)
   - [Hotspot](#hotspot)
+  - [Passwordless sudo](#passwordless-sudo)
   - [Look](#look)
 - [What is inside](#what-is-inside)
 - [Troubleshooting](#troubleshooting)
@@ -42,8 +43,8 @@ The bar (left half, then right half):
 
 - **Hyprland 0.57+ with the Lua config**, split into small files (`hypr/*.lua`) with comments.
 - **Waybar** with CPU, GPU (AMD and NVIDIA, hidden when you have none), memory, volume, microphone, brightness,
-  battery, network, updates, hotspot, screen recorder and a power menu. A compact 10px text-only bar;
-  the clock is 12-hour with the American date order.
+  battery, network, updates, hotspot, screen recorder, a passwordless sudo toggle and a power menu. A compact
+  10px text-only bar; the clock is 12-hour with the American date order.
 - **Eco mode** for laptops: on battery it switches to the power-saver profile, drops the screen to about 60 Hz,
   turns off blur and animations, locks sooner and shows a static wallpaper. It switches back when you plug in.
 - **The microphone follows the headphones** (`hypr/scripts/mic-watch.sh`): plugging a headset switches the
@@ -144,6 +145,7 @@ To update later: `cd ~/.files && git pull && ./install.sh --no-packages`.
 | Volume, brightness, mic and media keys | Work as expected; volume and brightness show an on-screen display |
 
 Waybar: click the mic to mute it, scroll on it to change the volume, right click opens the input settings.
+The sudo button turns passwordless sudo on or off (see [Passwordless sudo](#passwordless-sudo)).
 
 ## Customize
 
@@ -193,6 +195,16 @@ PASSWORD=at-least-8-characters
 If the file does not exist, a random password is created and shown once in a notification.
 The hotspot never starts by itself. With a single Wi-Fi card your computer is disconnected from Wi-Fi
 while the hotspot is on, so share an internet connection that comes from a cable.
+
+### Passwordless sudo
+
+The `sudo` button in Waybar turns passwordless sudo on or off. It works through a one-line file in
+`/etc/sudoers.d` (`<user> ALL=(ALL:ALL) NOPASSWD: ALL`), which is checked with `visudo` before it is put
+in place, so a broken rule can never lock you out of `sudo`.
+
+Turning it on asks for your password once in the polkit dialog (or runs silently if you used `sudo`
+recently); turning it off is silent, because passwordless sudo is still active at that moment. The button
+only manages its own file — rules you added to `/etc/sudoers` yourself stay untouched.
 
 ### Look
 
@@ -272,6 +284,8 @@ use `nwg-look`. Without an icon theme GTK apps show missing icons.
   `OPENROUTER_API_KEY`) in the environment Zed starts from; env keys take precedence over stored ones.
 - **Cursor invisible or flickering on NVIDIA**: uncomment the `no_hardware_cursors` line in `~/.config/hypr/local.lua`.
 - **No Waybar module for brightness or battery**: the module hides itself on computers without a backlight or battery.
+- **The sudo toggle shows an error instead of a password dialog**: the polkit agent is not running
+  (`hyprpolkitagent`, started in `hypr/autostart.lua`).
 - **Tailscale peers only connect through relays (DERP), or MagicDNS does not resolve**: two common causes.
   A firewall dropping UDP 41641 forces relays; allow it with `sudo ufw allow 41641/udp`. And on Arch based systems
   `/etc/resolv.conf` must be a symlink to the systemd-resolved stub or MagicDNS breaks when NetworkManager rewrites it
