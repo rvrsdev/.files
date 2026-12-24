@@ -223,7 +223,7 @@
         "tooltip": true
     },
 
-    // Active keyboard layout (pl, ru, jp by default, switched with Alt+Shift)
+    // Active keyboard layout (pl, ru by default, switched with Alt+Shift)
     "hyprland/language": {
         "format": "{short}",
         "tooltip": false
