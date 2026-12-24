@@ -25,7 +25,7 @@ BACKUP="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 OS_RELEASE="${OS_RELEASE:-/etc/os-release}"
 
 # Folders (and single files) of this repository that belong in ~/.config
-DIRS=(alacritty btop fastfetch fish fontconfig gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swayosd waybar xsettingsd)
+DIRS=(alacritty btop fastfetch fish fontconfig fcitx5 gtk-3.0 gtk-4.0 hypr micro nwg-look rofi satty swaync swayosd waybar xsettingsd zed)
 FILES=(starship.toml)
 # Copied only when missing, because apps rewrite them
 COPY_ONCE=(mimeapps.list)
@@ -154,7 +154,9 @@ install_packages() {
     parse_packages
     resolve_section core
     if ask "Install the NVIDIA helper (prime-run) for dual GPU laptops?"; then resolve_section nvidia; fi
-    if ask "Install the extra apps used by the keybinds (firefox, yazi)?"; then resolve_section extras; fi
+    if ask "Install the extra desktop apps (thunar archive plugins)?"; then resolve_section extras; fi
+    if ask "Install the desktop apps (Helium, Zed, Obsidian, Godot, Steam, Telegram, GIMP, mpv)?"; then resolve_section apps; fi
+    if ask "Install the Japanese input method (fcitx5 + mozc, Ctrl+Space)?"; then resolve_section ime; fi
 
     if (( ${#OFFICIAL[@]} )); then
         say "Official packages to install: ${OFFICIAL[*]}"
@@ -233,8 +235,12 @@ prepare_files() {
     for d in hypr/scripts waybar/scripts; do
         [[ -d "$REPO/$d" ]] && run chmod +x "$REPO/$d"/*
     done
-    # Folders the config expects
+    # Folders the config expects, plus a default wallpaper so the first login
+    # is not a black screen (assets/wallpapers/wallpaper.jpg)
     run mkdir -p "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots" "$HOME/Videos/Recordings"
+    if [[ ! -e "$HOME/Pictures/Wallpapers"/* ]]; then
+        run cp "$REPO/assets/wallpapers/wallpaper.jpg" "$HOME/Pictures/Wallpapers/"
+    fi
     # Files that apps rewrite are copied once instead of linked
     for f in "${COPY_ONCE[@]}"; do
         if [[ ! -e "$CONFIG/$f" && -e "$REPO/$f" ]]; then
@@ -247,10 +253,104 @@ prepare_files() {
     fi
 }
 
+# Point the syncthing sync listener at the tailscale address and turn off
+# public discovery, relays and NAT traversal, so file sync only ever flows
+# through the VPN. The web UI stays on 127.0.0.1. Safe to re-run.
+configure_syncthing_tailnet() {
+    if (( DRY_RUN )); then
+        say "[dry-run] would bind syncthing to the tailscale address and disable relays"
+        return 0
+    fi
+    local ip="" attempt
+    for attempt in $(seq 1 15); do
+        ip=$(tailscale ip -4 2>/dev/null | head -1 || true)
+        [[ -n "$ip" ]] && break
+        if (( attempt % 5 == 0 )); then
+            say "waiting for tailscale (log in with: sudo tailscale up)"
+        fi
+        sleep 2
+    done
+    if [[ -z "$ip" ]]; then
+        warn "No tailscale IP after 30 seconds - log in with 'sudo tailscale up' and re-run the installer."
+        return 0
+    fi
+    python3 - "$ip" <<'PYEOF'
+import json, pathlib, re, sys, urllib.request
+
+ip = sys.argv[1]
+base = "http://127.0.0.1:8384"
+cfg = pathlib.Path.home() / ".local/state/syncthing/config.xml"
+if not cfg.exists():
+    cfg = pathlib.Path.home() / ".config/syncthing/config.xml"
+key = re.search(r"<apikey>([^<]+)</apikey>", cfg.read_text()).group(1)
+
+def call(path, payload=None):
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(base + path, data=data,
+        method="PUT" if payload is not None else "GET",
+        headers={"X-API-Key": key, "Content-Type": "application/json"})
+    body = urllib.request.urlopen(req, timeout=15).read()
+    return json.loads(body) if body else None
+
+opt = call("/rest/config/options")
+opt["listenAddresses"] = [f"tcp://{ip}:22000"]
+opt["relaysEnabled"] = False
+opt["globalAnnounceEnabled"] = False
+opt["natEnabled"] = False
+call("/rest/config/options", opt)
+print(f"   syncthing now syncs only over tailscale (listener: {ip}:22000)")
+PYEOF
+}
+
 enable_services() {
     command -v systemctl >/dev/null 2>&1 || return 0
     if ask "Enable NetworkManager and power-profiles-daemon now?"; then
         run sudo systemctl enable --now NetworkManager power-profiles-daemon
+    fi
+    # User service, no sudo needed. The bar button opens the web UI.
+    if ask "Enable syncthing (file sync) now?"; then
+        run systemctl --user enable --now syncthing.service
+    fi
+    # Login happens once by hand: 'tailscale up' prints a URL that works in
+    # a browser on any device, and waits until the login is finished.
+    if command -v tailscale >/dev/null 2>&1; then
+        if ask "Enable tailscale (mesh VPN) now?"; then
+            run sudo systemctl enable --now tailscaled
+            if ! tailscale ip -4 >/dev/null 2>&1; then
+                if ask "Log in to tailscale now (prints a link to open on any device)?"; then
+                    run sudo tailscale up
+                else
+                    warn "Skipped. Log in later with: sudo tailscale up"
+                fi
+            fi
+        fi
+    fi
+    # ufw drops unsolicited traffic by default; without these rules syncthing
+    # peers cannot dial in and tailscale falls back to slow relays.
+    if command -v ufw >/dev/null 2>&1 && ask "Open the firewall for tailscale and syncthing (ufw)?"; then
+        run sudo ufw allow 41641/udp comment tailscale
+        run sudo ufw allow in on tailscale0 comment tailscale
+        run sudo ufw allow 22000/tcp comment syncthing
+        run sudo ufw allow 22000/udp comment syncthing
+        run sudo ufw allow 21027/udp comment syncthing-discovery
+    fi
+    # Keep file sync inside the VPN: the syncthing listener moves to the
+    # tailscale address, public discovery and relays go off. Only when the
+    # user service is running (the settings go through its web API).
+    if systemctl --user is-active --quiet syncthing.service 2>/dev/null; then
+        if ask "Confine syncthing to the tailscale network (recommended)?"; then
+            configure_syncthing_tailnet || warn "Could not configure syncthing automatically - set the listen address to your tailscale IP in the web UI: http://127.0.0.1:8384"
+        fi
+    fi
+    # fish is the shell the config is written for; without chsh the login
+    # shell stays whatever the distro set (usually bash).
+    if ! grep -q "$(command -v fish)" /etc/shells 2>/dev/null; then
+        run bash -c "command -v fish | sudo tee -a /etc/shells >/dev/null"
+    fi
+    if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v fish)" ]]; then
+        if ask "Make fish your login shell now?"; then
+            run chsh -s "$(command -v fish)"
+        fi
     fi
     # A display manager is not installed by packages.txt; without one the
     # Hyprland session has to be started from a TTY by hand.
@@ -288,6 +388,44 @@ setup_git() {
     run git config --global user.name "$name"
     run git config --global user.email "$email"
     say "Git identity saved: $name <$email>"
+}
+
+# ── Waycalc ──────────────────────────────────────────────────────────────────
+
+# The calculator (Super+C) is not packaged: install the prebuilt release
+# binary into ~/.local/bin. Skipped when waycalc is already on the PATH.
+install_waycalc() {
+    command -v waycalc >/dev/null 2>&1 && return 0
+    command -v curl >/dev/null 2>&1 || return 0
+    if ask "Install waycalc (calculator, Super+C) from GitHub releases?"; then
+        local bin="$HOME/.local/bin"
+        run mkdir -p "$bin"
+        run curl -fL --progress-bar -o "$bin/waycalc" \
+            https://github.com/rvrsdev/waycalc/releases/download/0.2.0/waycalc
+        run chmod +x "$bin/waycalc"
+    fi
+}
+
+# ── SDDM theme ────────────────────────────────────────────────────────────────
+
+# Copies the login theme into /usr/share/sddm/themes and selects it. The
+# background is synced from the desktop wallpaper by sddm-background.fish.
+install_sddm_theme() {
+    command -v sddm >/dev/null 2>&1 || return 0
+    [[ -d /usr/share/sddm/themes ]] || return 0
+    if ask "Install the SDDM login theme (dark panel, wallpaper background)?"; then
+        run sudo rm -rf /usr/share/sddm/themes/dotfiles
+        run sudo cp -r "$REPO/sddm" /usr/share/sddm/themes/dotfiles
+        run sudo mkdir -p /etc/sddm.conf.d
+        run bash -c "printf '[Theme]\\nCurrent=dotfiles\\n' | sudo tee /etc/sddm.conf.d/10-theme.conf >/dev/null"
+        # Default the login background to the current desktop wallpaper
+        if [[ -f "$HOME/.local/state/hypr/current-wallpaper" ]]; then
+            run bash -c "sudo cp \"\$(cat $HOME/.local/state/hypr/current-wallpaper)\" /usr/share/sddm/themes/dotfiles/background.jpg"
+        else
+            run bash -c "sudo cp \"$REPO/assets/wallpapers/wallpaper.jpg\" /usr/share/sddm/themes/dotfiles/background.jpg"
+        fi
+        say "Change the login background later with: ~/.config/hypr/scripts/sddm-background.fish"
+    fi
 }
 
 # ── Uninstall ─────────────────────────────────────────────────────────────────
@@ -358,7 +496,11 @@ fi
 link_all
 prepare_files
 setup_git
+install_waycalc
+# enable_services first: on a fresh machine it may install SDDM, and the
+# theme below is only offered when SDDM is actually present
 if is_arch_based && (( DO_PACKAGES )); then enable_services; fi
+install_sddm_theme
 
 cat <<MSG
 

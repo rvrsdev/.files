@@ -1,4 +1,4 @@
--- Window rules and permissions.
+-- Window, workspace and layer rules; permissions.
 
 -- Ignore "maximize" requests from apps (they would break the tiling layout)
 hl.window_rule({
@@ -44,3 +44,15 @@ hl.layer_rule({ match = { namespace = "hyprpaper" }, no_anim = true })
 -- Waybar slides in and out of the top edge when toggled (Super+Alt+B),
 -- instead of fading like the other layers
 hl.layer_rule({ name = "waybar-slide", match = { namespace = "waybar" }, animation = "slide" })
+
+-- Blur behind the notifications and the control center (acrylic look)
+hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = true })
+hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true })
+
+-- ── Workspace rules ──────────────────────────────────────────────────────────
+
+-- The first five workspaces always exist, even when empty (so they always show
+-- in waybar and SUPER+1..5 always land on the same number)
+for i = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end

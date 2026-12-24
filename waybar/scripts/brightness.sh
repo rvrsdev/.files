@@ -5,4 +5,4 @@ if [[ -z "$pct" ]]; then
     printf '{"text":""}\n'   # no backlight (desktop PC): hide the module
     exit 0
 fi
-printf '{"text":"BRT %d%%","tooltip":"Brightness: %d%%"}\n' "$pct" "$pct"
+printf '{"text":"brt %d%%","tooltip":"Brightness: %d%%"}\n' "$pct" "$pct"

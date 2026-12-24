@@ -1,13 +1,7 @@
-// Waybar layout and modules. Colors and sizes are in style.css.
-// The custom/* modules run the scripts in ./scripts and read their JSON output.
-
 {
     "layer": "top",
     "position": "top",
-    "height": 30,       // includes the 2px border on top and bottom
-    "margin-top": 5,    // same gap as gaps_out in hypr/looks.lua
-    "margin-left": 5,
-    "margin-right": 5,
+    "height": 24,       // minimum required by the modules (tray icons); smaller is overridden
     "spacing": 0,
 
     // ── Layout: which modules appear where ────────────────────────────────────
@@ -17,7 +11,8 @@
         "custom/cpu",
         "custom/amd-gpu",
         "custom/nvidia-gpu",
-        "memory"
+        "memory",
+        "hyprland/language",
     ],
 
     "modules-center": [
@@ -31,30 +26,36 @@
         "battery",
         "custom/backlight",
         "network",
-        "custom/hotspot",
+        // "custom/hotspot",
         "custom/pacman",
         "custom/recorder",
-        "idle_inhibitor",
-        "custom/notifications",
+        "custom/sudo",
+        // "idle_inhibitor"
+        "custom/ts-sync",
         "tray",
-        "custom/power"
+        "custom/notifications",
+        "custom/power",
+
     ],
 
     // ── LEFT: WORKSPACES ──────────────────────────────────────────────────────
 
     "hyprland/workspaces": {
-        "format": "[{name}]",
+        "format": "{name}",
         "on-click": "activate",
         "all-outputs": false,
         "show-special": false
     },
 
-    // ── CENTER: CLOCK ─────────────────────────────────────────────────────────
+    // ── CLOCK (far right) ─────────────────────────────────────────────────────
 
+    // 12-hour time, American date order (12.19.26 09:35 AM). The system locale
+    // is Polish, where %p is an empty string, so the clock is pinned to en_US.
     "clock": {
-        "format": "[ {:%a %d %b  %H:%M:%S} ]",
+        "locale": "en_US.UTF-8",
+        "format": "{:%m.%d.%y %I:%M %p}",
         "tooltip-format": "<tt>{calendar}</tt>",
-        "interval": 1
+        "interval": 60
     },
 
     // ── LEFT: SYSTEM MONITORING ───────────────────────────────────────────────
@@ -82,16 +83,16 @@
     },
 
     "memory": {
-        "format": "RAM {used:.1f}G",
+        "format": "ram {used:0.1f}g",
         "interval": 5,
-        "tooltip-format": "Used: {used:.1f}G / {total:.1f}G\nSwap: {swapUsed:.1f}G / {swapTotal:.1f}G"
+        "tooltip-format": "ram: {used:0.1f} / {total:0.1f}g\nswap: {swapUsed:0.1f} / {swapTotal:0.1f}g"
     },
 
     // ── RIGHT: AUDIO ──────────────────────────────────────────────────────────
 
     "wireplumber": {
-        "format": "VOL {volume}%",
-        "format-muted": "VOL OFF",
+        "format": "vol {volume}%",
+        "format-muted": "vol off",
         "on-click": "pavucontrol",
         "scroll-step": 2,
         "max-volume": 100
@@ -112,9 +113,9 @@
 
     "battery": {
         "interval": 30,
-        "format": "BAT {capacity}% {icon}",
-        "format-charging": "BAT {capacity}% [CHG]",
-        "format-plugged": "BAT {capacity}% [AC]",
+        "format": "bat {capacity}% {icon}",
+        "format-charging": "bat {capacity}% chg",
+        "format-plugged": "bat {capacity}% ac",
         "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
         "states": { "warning": 30, "critical": 15 },
         "tooltip-format": "{timeTo}\nHealth: {health}%"
@@ -142,10 +143,10 @@
 
     "network": {
         "interval": 3,
-        "format-wifi": "NET {essid} {signalStrength}%",
-        "format-ethernet": "ETH ↑{bandwidthUpBytes} ↓{bandwidthDownBytes}",
-        "format-disconnected": "NET [DOWN]",
-        "format-linked": "NET [no IP]",
+        "format-wifi": "wifi",
+        "format-ethernet": "eth",
+        "format-disconnected": "disc",
+        "format-linked": "no ip",
         "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\n↑ {bandwidthUpBits}  ↓ {bandwidthDownBits}",
         "tooltip-format-ethernet": "{ifname}\n↑ {bandwidthUpBits}  ↓ {bandwidthDownBits}",
         "on-click": "nm-connection-editor"
@@ -181,11 +182,21 @@
         "tooltip": true
     },
 
+    // Passwordless sudo (NOPASSWD) toggle. Click to turn on or off, see scripts/sudo-toggle.sh
+    "custom/sudo": {
+        "exec": "~/.config/waybar/scripts/sudo-toggle.sh",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.config/waybar/scripts/sudo-toggle.sh toggle",
+        "tooltip": true
+    },
+
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
-            "activated":   "[INH]",
-            "deactivated": "[   ]"
+            "activated":   "inh",
+            "deactivated": "inh"
         },
         "tooltip-format-activated":   "Idle inhibitor ON",
         "tooltip-format-deactivated": "Idle inhibitor OFF"
@@ -196,20 +207,36 @@
     "custom/notifications": {
         "exec": "swaync-client -swb",
         "return-type": "json",
-        "interval": "once",
-        "signal": 8,
         "on-click": "swaync-client -t -sw",
         "on-click-right": "swaync-client -d -sw",
         "tooltip": false
     },
 
+    // Tailscale + Syncthing status. "ts" is the tailnet (✗ = down / not
+    // logged in), "sync" is Syncthing (⇅ = transferring, ! = out of sync,
+    // ✗ = unreachable). Click opens the web UI (http://127.0.0.1:8384)
+    "custom/ts-sync": {
+        "exec": "~/.config/waybar/scripts/ts-sync.sh",
+        "return-type": "json",
+        "interval": 10,
+        "on-click": "xdg-open http://127.0.0.1:8384",
+        "tooltip": true
+    },
+
+    // Active keyboard layout (pl, ru, jp by default, switched with Alt+Shift)
+    "hyprland/language": {
+        "format": "{short}",
+        "tooltip": false
+    },
+
     "tray": {
-        "spacing": 8,
-        "show-passive-items": false
+        "icon-size": 10,
+        "show-passive-items": false,
+        "justify-center": true
     },
 
     "custom/power": {
-        "format": "[PWR]",
+        "format": "pwr",
         "tooltip": false,
         "on-click": "~/.config/waybar/scripts/power-menu.sh"
     }

@@ -1,37 +1,30 @@
-/* Waybar style: minimal black and white, text-only modules (no icons needed). */
+/* Waybar style: compact translucent black bar with lowercase text modules.
+   Based on github.com/rvrsdev/dotfiles (waybar/.config/waybar); the colors are
+   inlined because install.sh links only this file, not the upstream color modules. */
+
+@define-color black     #000;
+@define-color white     #faf9f6;
+@define-color gray      #c5c6c7;
+@define-color accent    #8f9294;
+@define-color highlight #e0e1e2;
 
 * {
-    font-family:   "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
-    font-size:     12px;
-    font-weight:   500;
-    margin:        0;
-    padding:       0;
-    border:        none;
-    border-radius: 0;
-    min-width:     0;
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
 }
 
-/* The bar looks like a window: same corner radius (10px) and border color as the
-   Hyprland windows (see hypr/looks.lua), same gap to the screen edge (5px). */
+/* Translucent exactly like the terminal (alacritty opacity = 0.85) */
 window#waybar {
-    background-color: #000000;   /* pure black, good for OLED */
-    color:            #e5e5e5;
-    border:           2px solid rgba(89, 89, 89, 0.67);
-    border-radius:    10px;
+  background: alpha(@black, 0.85);
+  color: @white;
 }
 
-/* A little more space on the outer sides, so nothing touches the rounded corners */
-.modules-left,
-.modules-center,
-.modules-right {
-    padding: 0 6px;
-}
-
-/* ── BASE MODULE ──────────────────────────────────────────────*/
+/* ── MODULES ──────────────────────────────────────────────────*/
 
 #workspaces,
 #clock,
-#cpu,
 #custom-cpu,
 #custom-amd-gpu,
 #custom-nvidia-gpu,
@@ -45,80 +38,121 @@ window#waybar {
 #custom-hotspot,
 #custom-pacman,
 #custom-recorder,
+#custom-sudo,
 #idle-inhibitor,
 #custom-notifications,
+#custom-ts-sync,
+#language,
 #tray,
 #custom-power {
-    color:            #a3a3a3;
-    background-color: transparent;
-    padding:          2px 8px;
-    border-left:      1px solid #1a1a1a;
-    transition:       color 0.1s ease;
+  color: @gray;
+  padding: 2px 8px;
 }
 
-#workspaces        { border-left: none; }
+/* The clock anchors the bar, the power button is a call to action */
+#clock,
+#custom-power {
+  color: @white;
+}
+
+/* Hover highlight on the clickable modules */
+#clock:hover,
+#wireplumber:hover,
+#custom-mic:hover,
+#custom-powermode:hover,
+#battery:hover,
+#custom-backlight:hover,
+#network:hover,
+#custom-pacman:hover,
+#custom-recorder:hover,
+#custom-sudo:hover,
+#idle-inhibitor:hover,
+#custom-ts-sync:hover,
+#tray:hover {
+  background-color: alpha(@white, 0.08);
+}
+
+/* A little air between the screen edge and the first workspace button */
+.modules-left > widget:first-child > #workspaces {
+  margin-left: 6px;
+}
 
 /* ── WORKSPACES ───────────────────────────────────────────────*/
 
 #workspaces button {
-    color:         #525252;
-    background:    transparent;
-    padding:       2px 6px;
-    border:        none;
+  padding: 2px 10px;
+  margin: 0 2px;
+  color: @gray;
 }
 
-#workspaces button:hover    { color: #ffffff; background: #121212; }
-#workspaces button.active   { color: #ffffff; font-weight: 700; background: #171717; }
-#workspaces button.occupied { color: #a3a3a3; }
-#workspaces button.urgent   { color: #ffffff; background: #404040; }
-
-/* ── CLOCK ────────────────────────────────────────────────────*/
-
-#clock {
-    color:       #ffffff;
-    font-weight: 700;
-    border-left: none;
+#workspaces button:hover {
+  background-color: alpha(@white, 0.12);
+  color: @highlight;
 }
 
-/* ── HARDWARE STATUS (CPU, GPU, MEMORY) ───────────────────────*/
+#workspaces button.active {
+  color: @white;
+  box-shadow: inset 0 -1px @white;
+}
 
-#custom-cpu,
-#custom-amd-gpu,
-#custom-nvidia-gpu,
-#memory { color: #a3a3a3; }
+#workspaces button.urgent {
+  color: @white;
+  background-color: alpha(@white, 0.2);
+}
 
-#custom-cpu.warning, #custom-amd-gpu.warning, #custom-nvidia-gpu.warning, #memory.warning { color: #ffffff; }
-#custom-cpu.critical, #custom-amd-gpu.critical, #custom-nvidia-gpu.critical, #memory.critical { color: #ffffff; font-weight: 700; }
+/* ── STATES ───────────────────────────────────────────────────*/
 
-/* ── AUDIO & PERIPHERALS ──────────────────────────────────────*/
+/* Hardware warnings (cpu, gpu, memory, updates) */
+#custom-cpu.warning, #custom-amd-gpu.warning, #custom-nvidia-gpu.warning, #memory.warning, #custom-pacman.warning { color: @highlight; }
+#custom-cpu.critical, #custom-amd-gpu.critical, #custom-nvidia-gpu.critical, #memory.critical, #custom-pacman.critical { color: @white; font-weight: 700; }
+#custom-pacman.updated { color: @accent; }
 
-#wireplumber, #custom-mic { color: #d4d4d4; }
-#wireplumber.muted, #custom-mic.muted { color: #525252; }
+/* VPN / sync: active transfer is bright, a broken part is loud */
+#custom-ts-sync.syncing { color: @highlight; }
+#custom-ts-sync.down    { color: @white; font-weight: 700; }
 
-/* ── BATTERY ──────────────────────────────────────────────────*/
+/* Audio muted, network down, recorder idle, sudo off: quiet on purpose */
+#wireplumber.muted, #custom-mic.muted, #network.disconnected, #custom-recorder.stopped, #custom-sudo.off { color: @accent; }
 
-#battery                          { color: #a3a3a3; }
-#battery.charging, #battery.plugged { color: #ffffff; }
-#battery.critical:not(.charging) { color: #ffffff; font-weight: 700; }
+/* Battery */
+#battery.charging, #battery.plugged { color: @highlight; }
+#battery.critical:not(.charging) { color: @white; font-weight: 700; }
 
-/* ── MISC MODULES ─────────────────────────────────────────────*/
+/* Active toggles stand out */
+#idle-inhibitor.activated, #custom-recorder.recording, #custom-powermode.eco, #custom-sudo.on { color: @white; font-weight: 700; }
 
-#custom-powermode, #custom-backlight, #network, #custom-hotspot, #custom-pacman, #custom-notifications { color: #a3a3a3; }
+/* The power button inverts on hover */
+#custom-power {
+  font-weight: 700;
+}
 
-#network.disconnected { color: #525252; }
-#idle-inhibitor.activated { color: #ffffff; font-weight: 700; }
-
-/* ── POWER ────────────────────────────────────────────────────*/
-
-#custom-power        { color: #ffffff; font-weight: 700; }
-#custom-power:hover  { color: #000000; background: #ffffff; }
+#custom-power:hover {
+  color:            @black;
+  background-color: @white;
+}
 
 /* ── TOOLTIP ──────────────────────────────────────────────────*/
 
 tooltip {
-    background-color: #000000;
-    border:           1px solid #262626;
-    color:            #e5e5e5;
+  background:    alpha(@black, 0.85);
+  border:        1px solid alpha(@white, 0.35);
+  padding:       4px;
 }
 
-tooltip label { color: #e5e5e5; }
+tooltip label {
+  color:     @gray;
+  font-size: 11px;
+}
+
+/* ── TRAY MENU ────────────────────────────────────────────────*/
+
+#tray menu {
+  background:    alpha(@black, 0.85);
+  padding:       4px;
+}
+
+#tray menu *:hover,
+#tray menu *:focus {
+  background:    alpha(@white, 0.12);
+  color:         @highlight;
+}

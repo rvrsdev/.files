@@ -9,11 +9,9 @@ hypr/hyprpaper.conf
 # Generated per machine
 fish/fish_variables
 gtk-3.0/colors.css
-gtk-3.0/gtk.css
 gtk-3.0/window_decorations.css
 gtk-3.0/assets/
 gtk-4.0/assets/
-gtk-4.0/gtk.css
 gtk-4.0/gtk-dark.css
 gtk-4.0/window_decorations.css
 micro/backups/

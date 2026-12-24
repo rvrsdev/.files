@@ -12,6 +12,10 @@ local home = os.getenv("HOME")
 ---------------------------------------------------------------------------
 -- KB_LAYOUT = "pl"
 
+-- Several layouts, switched with Alt+Shift (the bar shows the active one):
+-- KB_LAYOUT = "us,ru"
+-- KB_OPTIONS = "grp:alt_shift_toggle"
+
 ---------------------------------------------------------------------------
 -- 1. Monitors
 -- List them with `hyprctl monitors`. Matching by description ("desc:...") is
@@ -19,12 +23,12 @@ local home = os.getenv("HOME")
 -- position is where the top-left corner of the screen sits in the combined
 -- layout (in pixels, after scaling).
 ---------------------------------------------------------------------------
--- hl.monitor({
---     output   = "desc:Dell Inc. U2720Q ABC123",
---     mode     = "2560x1440@120",
---     position = "1920x0",
---     scale    = 1,
--- })
+hl.monitor({
+    output   = "",
+    mode     = "1920x1080@144",
+    position = "1920x0",
+    scale    = 1,
+})
 
 ---------------------------------------------------------------------------
 -- 2. Two GPUs (laptop with iGPU + NVIDIA)

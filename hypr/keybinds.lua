@@ -2,7 +2,7 @@
 
 -- Programs used by the shortcuts below: change them here to use other apps.
 local terminal = "alacritty"
-local browser  = "firefox"
+local browser  = "helium-browser"
 local files    = "thunar"
 
 -- Launcher theme. local.lua can set LAUNCHER_THEME (for example "spotlight-amd.rasi")
@@ -14,7 +14,6 @@ hl.bind("SUPER + RETURN",        hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + SPACE",         hl.dsp.exec_cmd("rofi -show drun -modi drun -theme ~/.config/rofi/" .. launcher_theme))
 hl.bind("SUPER + B",             hl.dsp.exec_cmd(browser))
 hl.bind("SUPER + E",             hl.dsp.exec_cmd(files))
-hl.bind("SUPER + SHIFT + E",     hl.dsp.exec_cmd(terminal .. " -e yazi"))
 hl.bind("SUPER + SHIFT + P",     hl.dsp.exec_cmd("hyprpicker -a"))   -- pick a color, hex copied to the clipboard
 -- Clipboard history (filled by the wl-paste watchers started in autostart.lua)
 hl.bind("SUPER + SHIFT + V",     hl.dsp.exec_cmd("bash -c 'cliphist list | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/cliphist.rasi | cliphist decode | wl-copy'"))
@@ -24,10 +23,6 @@ hl.bind("SUPER + SHIFT + W",     hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpap
 hl.bind("SUPER + ALT + W",       hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.fish toggle"))   -- static <-> animated
 
 -- ── Screenshots ──────────────────────────────────────────────────────────────
--- Alt+S: select an area, it is copied at once and opens in the satty editor (no automatic save).
--- Alt+Shift+S: focused monitor, copied and saved to ~/Pictures/Screenshots without an editor.
-hl.bind("SUPER + ALT + S",           hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish region"))
-hl.bind("SUPER + ALT + SHIFT + S",   hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish screen"))
 hl.bind("PRINT",                     hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish region"))
 hl.bind("SHIFT + PRINT",             hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.fish screen"))
 
@@ -42,6 +37,7 @@ hl.bind("SUPER + J",             hl.dsp.layout("togglesplit"))
 hl.bind("SUPER + L",             hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + M",             hl.dsp.exec_cmd("~/.config/waybar/scripts/power-menu.sh"))
 hl.bind("SUPER + N",             hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t 5000"))   -- night light on/off
+hl.bind("SUPER + C",             hl.dsp.exec_cmd("pkill -x waycalc || waycalc"))   -- calculator (result auto-copied)
 hl.bind("SUPER + ALT + B",       hl.dsp.exec_cmd("pkill -x waybar || waybar &"))   -- toggle the bar
 
 -- ── Focus and moving windows ─────────────────────────────────────────────────
@@ -89,12 +85,12 @@ hl.bind("SUPER + mouse:273",     hl.dsp.window.resize(), { mouse = true })   -- 
 
 -- ── Multimedia keys (work on the lock screen too) ────────────────────────────
 -- Volume and brightness show an on-screen display through swayosd
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("swayosd-client --output-volume +1"),  { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("swayosd-client --output-volume -1"),  { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("swayosd-client --output-volume +5"),  { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("swayosd-client --output-volume -5"),  { locked = true, repeating = true })
 hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"), { locked = true })
 hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("swayosd-client --brightness +1"),     { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("swayosd-client --brightness -1"),     { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("swayosd-client --brightness +5"),     { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("swayosd-client --brightness -5"),     { locked = true, repeating = true })
 hl.bind("XF86AudioPlay",         hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext",         hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPrev",         hl.dsp.exec_cmd("playerctl previous"),   { locked = true })

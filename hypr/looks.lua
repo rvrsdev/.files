@@ -1,15 +1,15 @@
--- Look and feel: gaps, borders, rounding, blur, shadows and animations.
+-- Look and feel: gaps, borders, blur, shadows and animations.
 
 hl.config({
     general = {
-        gaps_in  = 5,       -- gap between windows
-        gaps_out = 5,       -- gap between windows and screen edge
-        border_size = 2,
+        gaps_in  = 3,       -- gap between windows
+        gaps_out = 0,       -- gap between windows and screen edge
+        border_size = 1,
 
-        -- Border colors: gradient for the focused window, flat for the others
+        -- Border colors: pastel gradient for the focused window, soft gray-lavender for the others
         col = {
-            active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = "rgba(faf9f6aa)",
+            inactive_border = "rgba(9399b2aa)",
         },
 
         resize_on_border = false,
@@ -18,10 +18,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,   -- corner radius in pixels
-        rounding_power = 2,
-        active_opacity   = 1.0,
-        inactive_opacity = 0.9,   -- windows without focus are slightly see-through
+        active_opacity   = 0.9,
+        inactive_opacity = 0.75,  -- same translucency as the bar and the terminal
 
         shadow = {
             enabled      = true,
@@ -48,26 +46,27 @@ hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36,
 hl.curve("linear",         { type = "bezier", points = { { 0, 0 },       { 1, 1 }       } })
 hl.curve("almostLinear",   { type = "bezier", points = { { 0.5, 0.5 },   { 0.75, 1 }    } })
 hl.curve("quick",          { type = "bezier", points = { { 0.15, 0 },    { 0.1, 1 }     } })
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 71.2633, dampening = 15.8273644 })
+hl.curve("easy",           { type = "spring", mass = 1, stiffness = 120, dampening = 20 })
 
 -- Animations. speed is in 100 ms units, bezier/spring pick one of the curves above.
-hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default"       })
-hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint"  })
-hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, spring = "easy"          })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear"  })
-hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.46, bezier = "almostLinear"  })
-hl.animation({ leaf = "fade",          enabled = true, speed = 3.03, bezier = "quick"         })
-hl.animation({ leaf = "layers",        enabled = true, speed = 3.81, bezier = "easeOutQuint"  })
-hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "easeOutQuint",  style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",        style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1.79, bezier = "almostLinear"  })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear"  })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.94, bezier = "almostLinear",  style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 1.21, bezier = "almostLinear",  style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear",  style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick"         })
+-- Everything is kept short and snappy: quick attack, no lingering tails.
+hl.animation({ leaf = "global",        enabled = true, speed = 5,    bezier = "default"       })
+hl.animation({ leaf = "border",        enabled = true, speed = 2.5,  bezier = "easeOutQuint"  })
+hl.animation({ leaf = "windows",       enabled = true, speed = 2.2,  spring = "easy"          })
+hl.animation({ leaf = "windowsIn",     enabled = true, speed = 2.2,  spring = "easy",         style = "popin 87%" })
+hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1,    bezier = "linear",       style = "popin 87%" })
+hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1,    bezier = "almostLinear"  })
+hl.animation({ leaf = "fadeOut",       enabled = true, speed = 0.8,  bezier = "almostLinear"  })
+hl.animation({ leaf = "fade",          enabled = true, speed = 1.5,  bezier = "quick"         })
+hl.animation({ leaf = "layers",        enabled = true, speed = 2,    bezier = "easeOutQuint"  })
+hl.animation({ leaf = "layersIn",      enabled = true, speed = 2,    bezier = "easeOutQuint",  style = "fade" })
+hl.animation({ leaf = "layersOut",     enabled = true, speed = 1,    bezier = "linear",        style = "fade" })
+hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1,    bezier = "almostLinear"  })
+hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 0.8,  bezier = "almostLinear"  })
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.2,  bezier = "almostLinear",  style = "fade" })
+hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 0.8,  bezier = "almostLinear",  style = "fade" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.2,  bezier = "almostLinear",  style = "fade" })
+hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 4,    bezier = "quick"         })
 
 -- Layout and misc settings
 hl.config({

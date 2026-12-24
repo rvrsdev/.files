@@ -1,0 +1,14 @@
+/* Square everything: the flat theme has no rounded corners anywhere.
+   This file loads after the GTK theme, so these rules win at equal
+   specificity and flatten the rounding the theme sets on its widgets. */
+
+* {
+  border-radius: 0;
+}
+
+window, dialog, tooltip, menu, popover, button, entry, spinbutton, combobox,
+switch, checkbutton, radiobutton, scrollbar, progressbar, trough, notebook,
+frame, treeview, list, row, headerbar, searchbar, calendar, scale, scale slider,
+scale trough, toolbar, menubar, statusbar, actionbar {
+  border-radius: 0;
+}
