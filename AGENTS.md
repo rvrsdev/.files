@@ -53,8 +53,8 @@ When you change behavior, keep it in sync.
 ## packages.txt and install.sh
 
 - `packages.txt`: one package per line, `#` comments, `a|b` means "use a if it exists,
-  otherwise b". Sections: `[core]` (always), `[nvidia]`, `[extras]`, `[apps]`, `[ime]`
-  (the last four are offered as yes/no questions). AUR packages need paru or yay —
+  otherwise b". Sections: `[core]` (always), `[nvidia]`, `[extras]`, `[apps]`
+  (the last three are offered as yes/no questions). AUR packages need paru or yay —
   the installer can bootstrap paru.
 - `install.sh` links files **one by one** into `~/.config` (never whole folders) so that
   runtime-generated files (`hypr/local.lua`, `hypr/hyprpaper.conf`, `fish_variables`, ...)
