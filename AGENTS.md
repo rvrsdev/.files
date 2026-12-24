@@ -79,9 +79,8 @@ machine-identifying data. Placeholder examples in comments/docs are fine.
 
 ## Branches and remotes
 
-- `custom` — the personal daily-driver branch (default working branch, ahead of `main`).
-- `main` — mirrors the upstream releases; changes reach it through PRs.
-- `feat/*` — feature branches; some track `upstream/main` to send PRs upstream.
+- `main` — the only long-lived branch and the default working branch; push straight to it.
+- `feat/*` — short-lived feature branches for PRs; delete them once merged.
 - Remotes: `origin` = `rvrsdev/.files` (this repo), `upstream` = `rvrsdev/dotfiles`.
 
 ## Validation
