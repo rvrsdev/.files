@@ -80,8 +80,9 @@ machine-identifying data. Placeholder examples in comments/docs are fine.
 ## Branches and remotes
 
 - `main` — the only long-lived branch and the default working branch; push straight to it.
+- `upstream` — branch for upstream PR's
 - `feat/*` — short-lived feature branches for PRs; delete them once merged.
-- Remotes: `origin` = `rvrsdev/.files` (this repo), `upstream` = `rvrsdev/dotfiles`.
+- Remotes: `origin` = `rvrsdev/.files` (this repo), `upstream` = `ShadowAngel27/.files`.
 
 ## Validation
 
