@@ -2,7 +2,7 @@
 # Wallpaper manager: static images through hyprpaper, animated videos through mpvpaper.
 #
 # usage: wallpaper.fish next | toggle | apply | init
-#   next    pick another random wallpaper (image or video, depending on the mode)
+#   next    show the next wallpaper in order (image or video, depending on the mode)
 #   toggle  switch between static and animated mode
 #   apply   show the saved wallpaper (used at login and after power mode changes)
 #   init    write hyprpaper.conf for the saved wallpaper (run before hyprpaper starts)
@@ -53,15 +53,16 @@ if test "$argv[1]" = init
     exit 0
 end
 
-function pick_other
-    # first argument = current file, the rest = candidates; returns a random different one
+function pick_next
+    # first argument = current file, the rest = candidates; returns the next one in order
     set cur $argv[1]
-    set list
-    for f in $argv[2..-1]
-        test "$f" != "$cur"; and set list $list $f
-    end
-    test (count $list) -eq 0; and set list $argv[2..-1]
-    random choice $list
+    set list $argv[2..-1]
+    set n (count $list)
+    test $n -eq 0; and return 1
+    # 0 when the current file is not in the list (deleted?): start over from the first
+    set i (contains -i "$cur" $list)
+    test -z "$i"; and set i 0
+    echo $list[(math "($i % $n) + 1")]
 end
 
 switch "$argv[1]"
@@ -78,10 +79,10 @@ switch "$argv[1]"
         echo $mode > $modefile
     case next
         if test "$mode" = static
-            test (count $images) -gt 0; and set img (pick_other "$img" $images)
+            test (count $images) -gt 0; and set img (pick_next "$img" $images)
             test -n "$img"; and echo $img > $imgfile
         else
-            test (count $videos) -gt 0; and set vid (pick_other "$vid" $videos)
+            test (count $videos) -gt 0; and set vid (pick_next "$vid" $videos)
             echo $vid > $vidfile
         end
 end
