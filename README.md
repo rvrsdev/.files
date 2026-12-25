@@ -33,6 +33,7 @@ The bar (left half, then right half):
   - [Clipboard history](#clipboard-history)
   - [Wallpapers](#wallpapers)
   - [Hotspot](#hotspot)
+  - [Screen recording](#screen-recording)
   - [Passwordless sudo](#passwordless-sudo)
   - [Look](#look)
 - [What is inside](#what-is-inside)
@@ -146,6 +147,8 @@ To update later: `cd ~/.files && git pull && ./install.sh --no-packages`.
 
 Waybar: click the mic to mute it, scroll on it to change the volume, right click opens the input settings.
 The sudo button turns passwordless sudo on or off (see [Passwordless sudo](#passwordless-sudo)).
+The recorder button records the screen; right click opens the menu for regions and audio (see
+[Screen recording](#screen-recording)).
 
 ## Customize
 
@@ -193,6 +196,14 @@ PASSWORD=at-least-8-characters
 If the file does not exist, a random password is created and shown once in a notification.
 The hotspot never starts by itself. With a single Wi-Fi card your computer is disconnected from Wi-Fi
 while the hotspot is on, so share an internet connection that comes from a cable.
+
+### Screen recording
+
+The recorder button in Waybar starts and stops a recording of the whole screen. Right click opens
+a menu: record the whole screen or a region picked on screen, each with the microphone, the desktop
+audio or no sound at all — `wf-recorder` takes a single audio source, so the microphone and the
+desktop audio cannot be recorded together. Recordings land in `~/Videos/Recordings` as MP4, and a
+notification shows the file name once the recording is saved.
 
 ### Passwordless sudo
 

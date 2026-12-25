@@ -172,13 +172,15 @@
         "tooltip": true
     },
 
-    // Screen recording with wf-recorder. Click to start or stop.
+    // Screen recording with wf-recorder. Left click starts or stops the quick recording,
+    // right click opens the menu (region, audio), see scripts/recorder.sh
     "custom/recorder": {
         "exec": "~/.config/waybar/scripts/recorder.sh",
         "return-type": "json",
         "interval": 2,
         "signal": 9,
         "on-click": "~/.config/waybar/scripts/recorder.sh toggle",
+        "on-click-right": "~/.config/waybar/scripts/recorder.sh menu",
         "tooltip": true
     },
 
